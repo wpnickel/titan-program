@@ -8,7 +8,7 @@ insert into public.profiles (id, email, first_name, last_name, preset, scope, de
 delete from public.months where month_start > '2026-09-01';
 insert into public.months (month_start, status) values ('2026-10-01', 'open'), ('2026-11-01', 'open');
 
-create function t.mk(p_name text, p_type text, p_term int, p_month date, p_product text default 's1000', p_sale date default null, p_rmr numeric default 100, p_install numeric default 500) returns uuid language plpgsql as $$
+create function t.mk(p_name text, p_type text, p_term int, p_month date, p_product text default 's1000', p_sale date default null, p_rmr numeric default 100, p_install numeric default 2000) returns uuid language plpgsql as $$
 declare cid uuid;
 begin
   insert into public.tally_cards (dealership_id, rep_id, entry_month, sale_date, business_name, customer_type, term_months, install_amount, rmr_amount, is_late_entry, submitted)

@@ -509,7 +509,8 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
       </WarningDialog>
       <WarningDialog open={dialog === "saved"} tone="success" title="Tally card submitted"
         secondary="Back to tally cards" primary="Add another tally card"
-        onSecondary={() => router.push(`/cards?month=${month}`)}
+        // Close the dialog before leaving: Next keeps the page's state alive in the background, so an open dialog would come back the next time this card is opened.
+        onSecondary={() => { setDialog(null); router.push(`/cards?month=${month}`); }}
         // A full page load on purpose: the address bar was changed behind the router's back after the first save, so a router push would keep this card's form state.
         // eslint-disable-next-line @next/next/no-location-assign-relative-destination
         onPrimary={() => window.location.assign(`/cards/new?month=${month}`)}>

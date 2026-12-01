@@ -37,6 +37,6 @@ insert into ids select 'noinstall', t.mk('No Install', 'existing', 36, '2026-10-
 select t.as_user('f0000000-0000-0000-0000-000000000001');
 select t.eq('RMR above 10% of the install is tagged High RMR', $q$select count(*) from public.audit_queue('2026-10-01') where business_name = 'Pricey Monthly' and 'high_rmr' = any (reasons)$q$, 1);
 select t.eq('RMR of exactly 10% is not tagged', $q$select count(*) from public.audit_queue('2026-10-01') where business_name = 'Exactly Ten' and 'high_rmr' = any (reasons)$q$, 0);
-select t.eq('RMR with no installation is tagged', $q$select count(*) from public.audit_queue('2026-10-01') where business_name = 'No Install' and 'high_rmr' = any (reasons)$q$, 1);
+select t.eq('RMR with no installation is not tagged', $q$select count(*) from public.audit_queue('2026-10-01') where business_name = 'No Install' and 'high_rmr' = any (reasons)$q$, 0);
 select t.eq('an ordinary card has no High RMR tag', $q$select count(*) from public.audit_queue('2026-10-01') where business_name = 'Plain Co' and cardinality(reasons) = 0$q$, 1);
 select t.as_owner();

@@ -198,11 +198,11 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
               className="min-h-[64px] w-full resize-y rounded-[10px] border border-[#CFD1D6] bg-white px-3 py-2.5 text-sm font-medium text-[#111214] outline-none transition placeholder:text-[#8E929A] focus:border-[#C8173F] focus:ring-4 focus:ring-[#C8173F]/10" />
             <span className="mt-1.5 flex flex-wrap items-center justify-between gap-2">
               <span className="text-[13px] text-[#5B5F66]">
-                {status === "on_hold" ? "Waiting for information. This card stays open until you approve or adjust it." : "Saving a note does not approve the card."}
+                {status === "on_hold" ? "On hold. It is listed on the Follow-ups page until you approve or adjust it." : reviewed ? "Saving a note does not change the approval." : "Type what you are waiting for, then Put on hold to list this card on the Follow-ups page."}
               </span>
               <button type="button" onClick={() => onNotes(!reviewed)} disabled={reviewed ? !notesChanged : !notesChanged && status === "on_hold"}
                 className="h-9 cursor-pointer rounded-[10px] border border-[#111214] bg-white px-3.5 text-[13px] font-bold hover:bg-[#F5F5F6] disabled:cursor-default disabled:opacity-50">
-                {reviewed ? "Save note" : status === "on_hold" && !notes.trim() ? "Release hold" : "Save notes (not approved)"}
+                {reviewed ? "Save note" : status === "on_hold" ? (!notes.trim() ? "Release hold" : "Update note") : "Put on hold"}
               </button>
             </span>
           </label>

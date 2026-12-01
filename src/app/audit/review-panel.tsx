@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { ui } from "@/components/ui";
 import { CUSTOMER_TYPES, type Check, type CustomerType } from "@/lib/cards";
-import { adjustCard, approveCard, saveNotes } from "./actions";
+import { adjustCard, approveCard, saveNotes, unapproveCard } from "./actions";
 import { useAudit } from "./audit-context";
 import { EditCardDialog } from "./edit-card";
 import { STATUS_LABEL, type AuditStatus } from "./audit-types";
@@ -102,6 +102,12 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
     const r = await approveCard(cardId, nextTodoHref);
     if (r?.error) setMessage({ kind: "error", text: r.error });
   });
+  const onUnapprove = () => start(async () => {
+    setMessage(null);
+    const r = await unapproveCard(cardId);
+    if (r.error) setMessage({ kind: "error", text: r.error });
+    else { setMessage({ kind: "ok", text: "Approval removed. The card is back in your to-do list." }); router.refresh(); }
+  });
   const onAuto = () => start(async () => {
     setMessage(null);
     if (!reason.trim()) { setMessage({ kind: "error", text: "Enter a reason for the change. It is saved to the audit log." }); return; }
@@ -137,7 +143,12 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
       {/* Action bar: always in view */}
       <div className="flex flex-col gap-2.5 border-b border-[#E6E7EA] px-4 py-3">
         <div className="flex items-center justify-between gap-2">
-          <span className={`inline-flex h-[26px] items-center rounded-full px-2.5 text-xs font-bold ${STATUS_CLASS[status]}`}>{STATUS_LABEL[status]}</span>
+          <span className="flex items-center gap-2">
+            <span className={`inline-flex h-[26px] items-center rounded-full px-2.5 text-xs font-bold ${STATUS_CLASS[status]}`}>{STATUS_LABEL[status]}</span>
+            {reviewed && !locked && (
+              <button type="button" onClick={onUnapprove} disabled={pending} className="cursor-pointer text-[12.5px] font-bold text-[#C8173F] hover:underline disabled:opacity-60">Remove approval</button>
+            )}
+          </span>
           <span className="text-[12.5px] font-semibold text-[#3A3D42]">{remaining === 0 ? (narrowed ? "None left in this view" : "All cards decided") : `${remaining} left to audit${narrowed ? " in this view" : ""}`}</span>
         </div>
         {reviewed && !dirty ? (

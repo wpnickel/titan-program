@@ -73,6 +73,15 @@ export async function saveNotes(cardId: string, notes: string, hold: boolean): P
   return { ok: true };
 }
 
+/** Take a card's approval away; it goes back to the to-do list with its notes and any adjustment kept. */
+export async function unapproveCard(cardId: string): Promise<Result> {
+  await requireSuperAdmin();
+  const { error } = await (await createClient()).rpc("audit_unapprove", { p_card: cardId });
+  if (error) return { error: friendly(error.message) };
+  revalidatePath("/audit");
+  return { ok: true };
+}
+
 /** Mark a card approved, then go to the next card in the queue (or stay if there is none). */
 export async function approveCard(cardId: string, next: string): Promise<Result> {
   await requireSuperAdmin();

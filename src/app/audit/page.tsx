@@ -145,7 +145,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
           {month && (
             <div className="flex flex-wrap gap-2">
               {month.status === "in_audit" && !laterStarted && <MonthControls month={month.month_start} name={monthName(month.month_start)} kind="cancel" unreviewed={0} />}
-              {month.on_hold > 0 && <Link href={`/audit/follow-ups?month=${month.month_start}`} className="inline-flex h-10 items-center rounded-[10px] border border-[#111214] bg-white px-4 text-[13px] font-bold !text-[#111214] hover:bg-[#F5F5F6]">Follow-ups ({month.on_hold})</Link>}
+              {month.status !== "open" && <Link href={`/audit/follow-ups?month=${month.month_start}`} className="inline-flex h-10 items-center rounded-[10px] border border-[#111214] bg-white px-4 text-[13px] font-bold !text-[#111214] hover:bg-[#F5F5F6]">Follow-ups{month.on_hold > 0 ? ` (${month.on_hold})` : ""}</Link>}
               {month.status === "in_audit" && <MonthControls month={month.month_start} name={monthName(month.month_start)} kind="finalize" unreviewed={month.flagged - month.reviewed} />}
               {month.status === "open" && !blocked && <MonthControls month={month.month_start} name={monthName(month.month_start)} kind="start" unreviewed={0} />}
               {month.status === "finalized" && (

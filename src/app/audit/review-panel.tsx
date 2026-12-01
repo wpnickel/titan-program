@@ -46,7 +46,7 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
   current: { newLogo: boolean; customerType: CustomerType; points: number; overridden: boolean };
 }) {
   const router = useRouter();
-  const { position, visible, prevHref, skipHref, nextTodoHref, openEdit, openPdf } = useAudit();
+  const { remaining, narrowed, prevHref, skipHref, nextTodoHref, openEdit, openPdf } = useAudit();
   const [decision, setDecision] = useState<Decision>(current.newLogo ? "true" : "false");
   const [type, setType] = useState<CustomerType>(current.customerType);
   const [points, setPoints] = useState(String(current.points));
@@ -138,7 +138,7 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
       <div className="flex flex-col gap-2.5 border-b border-[#E6E7EA] px-4 py-3">
         <div className="flex items-center justify-between gap-2">
           <span className={`inline-flex h-[26px] items-center rounded-full px-2.5 text-xs font-bold ${STATUS_CLASS[status]}`}>{STATUS_LABEL[status]}</span>
-          {position > 0 && <span className="text-[12.5px] font-semibold text-[#3A3D42]">Card {position} of {visible.length}</span>}
+          <span className="text-[12.5px] font-semibold text-[#3A3D42]">{remaining === 0 ? (narrowed ? "None left in this view" : "All cards decided") : `${remaining} left to audit${narrowed ? " in this view" : ""}`}</span>
         </div>
         <fieldset disabled={locked || pending} className="m-0 flex min-w-0 gap-2 border-0 p-0">
           {skipHref && (

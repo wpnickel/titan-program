@@ -91,7 +91,7 @@ export function FullCard({ card, tags }: { card: FullCardData; tags: string[] })
           <Field label="Addendum">{card.addendum ? "Yes" : "No"}</Field>
           <Field label="Term" warn={card.term_months < 12}>{card.term_months} months{card.term_months < 12 && <span className="block text-xs font-semibold">Under 12 months does not count</span>}</Field>
           <Field label="Installation">{money(Number(card.install_amount))}</Field>
-          <Field label="RMR">{money(Number(card.rmr_amount))}</Field>
+          <Field label="RMR" warn={tags.includes("high_rmr")}>{money(Number(card.rmr_amount))}{tags.includes("high_rmr") && <span className="block text-xs font-semibold">More than 10% of the installation</span>}</Field>
           <Field label="TCV (calculated)">{money(Number(card.tcv))}</Field>
         </div>
       </Section>

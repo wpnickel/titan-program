@@ -14,6 +14,7 @@ export const REASONS: Record<string, { filter: string; tag: string }> = {
   failed_checks: { filter: "Failed checks", tag: "Failed checks" },
   late_entry: { filter: "Late entries", tag: "Late entry" },
   under_12: { filter: "Under 12 months", tag: "Under 12 months" },
+  high_rmr: { filter: "High RMR", tag: "High RMR" },
   residential: { filter: "Residential", tag: "Residential" },
   missing_pdf: { filter: "Missing PDFs", tag: "Missing PDF" },
 };

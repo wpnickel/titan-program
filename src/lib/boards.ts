@@ -1,4 +1,4 @@
-import { money } from "@/lib/cards";
+import { wholeDollars } from "@/lib/cards";
 
 /** One rep on a board: category values and ranks from public.board(). A null rank means no rank there (a zero). */
 export type BoardRow = {
@@ -10,8 +10,8 @@ export type BoardRow = {
 export type CronusRow = { slot: number; reason: string; rep_id: string; first_name: string; last_name: string; dealership: string; is_securitas: boolean };
 
 export const CATEGORIES = [
-  { key: "rmr", tag: "ATLAS", title: "RMR", rank: (r: BoardRow) => r.rmr_rank, value: (r: BoardRow) => r.rmr, fmt: (n: number) => money(n) },
-  { key: "install", tag: "LETO", title: "Install", rank: (r: BoardRow) => r.install_rank, value: (r: BoardRow) => r.install, fmt: (n: number) => money(n) },
+  { key: "rmr", tag: "ATLAS", title: "RMR", rank: (r: BoardRow) => r.rmr_rank, value: (r: BoardRow) => r.rmr, fmt: (n: number) => wholeDollars(n) },
+  { key: "install", tag: "LETO", title: "Install", rank: (r: BoardRow) => r.install_rank, value: (r: BoardRow) => r.install, fmt: (n: number) => wholeDollars(n) },
   { key: "new_logos", tag: "ZEUS", title: "New logos", rank: (r: BoardRow) => r.new_logo_rank, value: (r: BoardRow) => r.new_logos, fmt: (n: number) => String(n) },
   { key: "points", tag: "THEMUS", title: "Sonitrol points", rank: (r: BoardRow) => r.points_rank, value: (r: BoardRow) => r.points, fmt: (n: number) => String(n) },
 ] as const;

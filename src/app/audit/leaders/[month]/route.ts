@@ -27,7 +27,7 @@ export async function GET(_req: Request, ctx: { params: Promise<{ month: string 
   const lines: (string | number | null)[][] = [["Board", "Rank", "Rep", "Dealership", "Value"]];
   for (const cat of CATEGORIES) {
     for (const r of ordered(monthly, cat.rank).filter((r) => cat.rank(r)! <= 5)) {
-      lines.push([`${cat.title}, ${monthLabel(month)}`, cat.rank(r), repName(r), r.dealership, cat.value(r)]);
+      lines.push([`${cat.title}, ${monthLabel(month)}`, cat.rank(r), repName(r), r.dealership, cat.key === "rmr" || cat.key === "install" ? Math.round(cat.value(r)) : cat.value(r)]);
     }
   }
   for (const r of ordered(monthly, (r) => r.overall_rank).filter((r) => r.overall_rank! <= 10)) {

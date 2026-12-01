@@ -89,7 +89,7 @@ export default async function Home() {
                 sub={`Year to date, January through ${monthLabel(finalized, false)} (audited months only)`}
                 empty="No one is ranked in all four categories yet."
                 items={ordered(ytd, (r) => r.overall_rank).filter((r) => r.overall_rank! <= 10).slice(0, 10).map((r) => ({ key: r.rep_id, rank: r.overall_rank, name: repName(r), rep_id: r.rep_id }))} />
-              <NameList title="Cronus Trip" href={`/leaderboards?board=cronus&month=${finalized}`} mine={mine}
+              <NameList title="Cronus Trip" href={`/leaderboards?board=cronus&month=${finalized}`} mine={mine} medals={false}
                 sub="Trip qualifiers from the year-to-date rankings"
                 empty="No qualifiers yet."
                 items={cronus.map((r) => ({ key: r.rep_id, rank: r.slot, name: repName(r), note: r.reason, rep_id: r.rep_id }))} />

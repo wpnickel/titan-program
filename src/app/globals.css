@@ -12,3 +12,26 @@ body {
 a:hover { color: inherit; }
 button, summary { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid #C8173F; outline-offset: 2px; }
+
+/* Gold, silver and bronze rank medals on the leaderboards: a bevelled edge and a light that sweeps across now and then. */
+.medal {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.85), inset 0 -2px 3px rgba(0, 0, 0, 0.28), 0 1px 3px rgba(17, 18, 20, 0.28);
+}
+.medal::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 42%, rgba(255, 255, 255, 0.85) 50%, transparent 58%);
+  transform: translateX(-110%);
+  animation: medal-sweep 5s ease-in-out var(--medal-delay, 0s) infinite;
+  pointer-events: none;
+}
+@keyframes medal-sweep {
+  0%, 55% { transform: translateX(-110%); }
+  100% { transform: translateX(110%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .medal::after { animation: none; display: none; }
+}

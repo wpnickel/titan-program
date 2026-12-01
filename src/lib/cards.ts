@@ -43,6 +43,10 @@ export const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
 export const money = (n: number) =>
   n.toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: n % 1 === 0 ? 0 : 2 });
 
+/** Whole dollars, no cents: 50 cents and up rounds up, below rounds down. Used on the leaderboards. */
+export const wholeDollars = (n: number) =>
+  Math.round(n).toLocaleString("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+
 export function tcvOf(rmr: number, term: number, install: number) {
   return Math.round((rmr * term + install) * 100) / 100;
 }

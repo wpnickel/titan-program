@@ -110,8 +110,8 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
   });
 
   // Keyboard shortcuts. They never fire while typing, with a modifier held, or while a dialog is open.
-  const latest = useRef({ onApprove, prevHref, skipHref, locked, pending });
-  useEffect(() => { latest.current = { onApprove, prevHref, skipHref, locked, pending }; });
+  const latest = useRef({ onApprove, prevHref, skipHref, locked, pending, decided: reviewed && !dirty });
+  useEffect(() => { latest.current = { onApprove, prevHref, skipHref, locked, pending, decided: reviewed && !dirty }; });
   useEffect(() => {
     function onKey(e: KeyboardEvent) {
       if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
@@ -120,7 +120,7 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
       if (document.querySelector("dialog[open], [role=dialog]")) return;
       const l = latest.current;
       switch (e.key.toLowerCase()) {
-        case "a": if (!l.locked && !l.pending) { e.preventDefault(); l.onApprove(); } break;
+        case "a": if (!l.locked && !l.pending && !l.decided) { e.preventDefault(); l.onApprove(); } break;
         case "j": if (l.skipHref) { e.preventDefault(); router.push(l.skipHref); } break;
         case "k": if (l.prevHref) { e.preventDefault(); router.push(l.prevHref); } break;
         case "n": e.preventDefault(); notesRef.current?.focus(); break;
@@ -140,17 +140,40 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
           <span className={`inline-flex h-[26px] items-center rounded-full px-2.5 text-xs font-bold ${STATUS_CLASS[status]}`}>{STATUS_LABEL[status]}</span>
           <span className="text-[12.5px] font-semibold text-[#3A3D42]">{remaining === 0 ? (narrowed ? "None left in this view" : "All cards decided") : `${remaining} left to audit${narrowed ? " in this view" : ""}`}</span>
         </div>
-        <fieldset disabled={locked || pending} className="m-0 flex min-w-0 gap-2 border-0 p-0">
-          {skipHref && (
-            <Link href={skipHref} className="inline-flex h-[44px] items-center rounded-[10px] border border-[#CFD1D6] bg-white px-3.5 text-sm font-bold !text-[#3A3D42] hover:bg-[#F5F5F6]">
-              Skip <span className="ml-1.5 font-semibold text-[#5B5F66]">J</span>
-            </Link>
-          )}
-          <button type="button" onClick={onApprove} className="h-[44px] min-w-0 flex-1 cursor-pointer rounded-[10px] bg-[#C8173F] px-4 text-[15px] font-extrabold text-white hover:bg-[#9E1031] disabled:opacity-60">
-            {pending ? "Working…" : dirty ? "Save and approve" : "Approve and next"}
-            {!pending && <span className="ml-2 rounded-md bg-white/25 px-[7px] py-0.5 text-xs font-bold">A</span>}
-          </button>
-        </fieldset>
+        {reviewed && !dirty ? (
+          // Already decided: nothing to approve, so the bar is for moving through the cards.
+          <div className="flex min-w-0 gap-2">
+            {prevHref && (
+              <Link href={prevHref} className="inline-flex h-[44px] items-center rounded-[10px] border border-[#CFD1D6] bg-white px-3.5 text-sm font-bold !text-[#3A3D42] hover:bg-[#F5F5F6]">
+                Previous <span className="ml-1.5 font-semibold text-[#5B5F66]">K</span>
+              </Link>
+            )}
+            {skipHref ? (
+              <Link href={skipHref} className="inline-flex h-[44px] min-w-0 flex-1 items-center justify-center rounded-[10px] bg-[#111214] px-4 text-[15px] font-extrabold !text-white hover:bg-[#2A2C31]">
+                Next card <span className="ml-2 rounded-md bg-white/25 px-[7px] py-0.5 text-xs font-bold">J</span>
+              </Link>
+            ) : <span className="flex h-[44px] flex-1 items-center text-sm text-[#5B5F66]">That is the last card in this list.</span>}
+          </div>
+        ) : (
+          <fieldset disabled={locked || pending} className="m-0 flex min-w-0 gap-2 border-0 p-0">
+            {skipHref && (
+              <Link href={skipHref} className="inline-flex h-[44px] items-center rounded-[10px] border border-[#CFD1D6] bg-white px-3.5 text-sm font-bold !text-[#3A3D42] hover:bg-[#F5F5F6]">
+                Skip <span className="ml-1.5 font-semibold text-[#5B5F66]">J</span>
+              </Link>
+            )}
+            {reviewed ? (
+              // A decided card with unsaved changes: save them and stay here.
+              <button type="button" onClick={onSave} className="h-[44px] min-w-0 flex-1 cursor-pointer rounded-[10px] bg-[#C8173F] px-4 text-[15px] font-extrabold text-white hover:bg-[#9E1031] disabled:opacity-60">
+                {pending ? "Working…" : "Save changes"}
+              </button>
+            ) : (
+              <button type="button" onClick={onApprove} className="h-[44px] min-w-0 flex-1 cursor-pointer rounded-[10px] bg-[#C8173F] px-4 text-[15px] font-extrabold text-white hover:bg-[#9E1031] disabled:opacity-60">
+                {pending ? "Working…" : dirty ? "Save and approve" : "Approve and next"}
+                {!pending && <span className="ml-2 rounded-md bg-white/25 px-[7px] py-0.5 text-xs font-bold">A</span>}
+              </button>
+            )}
+          </fieldset>
+        )}
       </div>
 
       <div className="flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-4 py-4">

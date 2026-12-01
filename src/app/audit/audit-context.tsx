@@ -11,7 +11,8 @@ type Ctx = {
   sort: SortKey; setSort: (v: SortKey) => void;
   filter: string; setFilter: (v: string) => void;
   hrefFor: (id: string) => string;
-  position: number;      // 1-based place of the selected card in the list on screen, 0 if it is not in it
+  remaining: number;     // cards in the list on screen that still need a decision
+  narrowed: boolean;     // true when a filter or search is limiting the list
   prevHref: string | null;
   skipHref: string | null;   // the next card in the list, whatever its status
   nextTodoHref: string;      // where to go after approving: the next card still to do
@@ -45,7 +46,8 @@ export function AuditProvider({ rows, selectedId, month, children }: { rows: Que
     const skip = idx >= 0 ? visible[idx + 1] : visible[0];
     return {
       rows, visible, selectedId, query, setQuery, sort, setSort, filter, setFilter, hrefFor,
-      position: idx + 1,
+      remaining: visible.filter((r) => r.audit_status === "unreviewed").length,
+      narrowed: filter !== "all" || q !== "",
       prevHref: idx > 0 ? hrefFor(visible[idx - 1].card_id) : null,
       skipHref: skip ? hrefFor(skip.card_id) : null,
       nextTodoHref: nextTodo ? hrefFor(nextTodo.card_id) : `/audit?month=${month}`,

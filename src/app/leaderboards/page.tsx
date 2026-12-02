@@ -108,7 +108,7 @@ export default async function LeaderboardsPage({ searchParams }: { searchParams:
                 <Table head={["", "Rep", "Dealership", "Spot"]} widths={["w-14", "", "", ""]}>
                   {cronus.map((r) => (
                     <Row key={r.rep_id} mine={r.rep_id === mine}
-                      cells={[<RankChip key="r" rank={r.slot} size={28} />, <Name key="n" r={r} mine={r.rep_id === mine} />, r.dealership, r.reason]} />
+                      cells={[<RankChip key="r" rank={r.slot} size={28} medal={false} />, <Name key="n" r={r} mine={r.rep_id === mine} />, r.dealership, r.reason]} />
                   ))}
                 </Table>
               ) : cat ? (

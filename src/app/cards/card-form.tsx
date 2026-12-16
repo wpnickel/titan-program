@@ -123,7 +123,10 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
   const [type, setType] = useState<CustomerType>(initial.customer_type);
   const [name, setName] = useState(initial.business_name);
   const [zip, setZip] = useState(initial.zip_code);
-  const [industry, setIndustry] = useState(initial.industry_id);
+  const [industry, setIndustry] = useState(() => {
+    const res = industries.find((i) => i.name.toLowerCase() === "residential")?.id;
+    return initial.customer_type === "residential" && res ? res : initial.industry_id;
+  });
   const [sources, setSources] = useState(new Set(initial.lead_source_ids));
   const [contract, setContract] = useState(initial.contract_number);
   const [saleDate, setSaleDate] = useState(initial.sale_date);
@@ -310,6 +313,7 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
   );
   const sourceNames = leadSources;
   const residentialId = industries.find((i) => i.name.toLowerCase() === "residential")?.id;
+  const industryLocked = type === "residential" && Boolean(residentialId);
   /** Choosing Residential also picks the Residential industry. Moving away from it clears that pick again. */
   function chooseType(t: CustomerType) {
     setType(t);
@@ -371,10 +375,12 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
               </div>
               <div className="min-w-[180px] flex-[1_1_200px]">
                 {label("ind", "Industry")}
-                <select id="ind" value={industry} onChange={(e) => setIndustry(e.target.value)} className={ui.input}>
+                <select id="ind" value={industry} onChange={(e) => setIndustry(e.target.value)} disabled={industryLocked}
+                  className={`${ui.input} ${industryLocked ? "cursor-not-allowed bg-[#F5F5F6] text-[#5B5F66]" : ""}`}>
                   <option value="">Choose an industry</option>
                   {industries.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
                 </select>
+                {industryLocked && <p className="mt-1.5 text-xs text-[#5B5F66]">Residential sales are always Residential.</p>}
               </div>
             </div>
             <div>

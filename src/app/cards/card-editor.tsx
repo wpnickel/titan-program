@@ -12,7 +12,7 @@ export async function CardEditor({ id, embedded }: { id: string; embedded?: bool
   const [{ data: card }, lists, { data: editable }] = await Promise.all([
     supabase
       .from("tally_cards")
-      .select("id, rep_id, entry_month, sale_date, business_name, zip_code, industry_id, customer_type, addendum, contract_number, term_months, install_amount, rmr_amount, comments, submitted, dealership_id, reps(first_name, last_name), dealerships(name), tally_card_products(product_id, quantity), tally_card_lead_sources(lead_source_id), tally_card_files(id, file_name, size_bytes)")
+      .select("id, rep_id, entry_month, sale_date, business_name, zip_code, industry_id, customer_type, addendum, contract_number, term_months, install_amount, rmr_amount, comments, submitted, warranty_level, warranty_address, dealership_id, reps(first_name, last_name), dealerships(name), tally_card_products(product_id, quantity), tally_card_lead_sources(lead_source_id), tally_card_files(id, file_name, size_bytes)")
       .eq("id", id).is("deleted_at", null).maybeSingle(),
     loadFormLists(),
     supabase.rpc("can_edit_card", { p_card: id }),
@@ -41,6 +41,7 @@ export async function CardEditor({ id, embedded }: { id: string; embedded?: bool
           customer_type: card.customer_type as CustomerType, addendum: card.addendum, contract_number: card.contract_number ?? "",
           term_months: card.term_months ? String(card.term_months) : "", install_amount: money(card.install_amount),
           rmr_amount: money(card.rmr_amount), comments: card.comments ?? "",
+          warranty_level: card.warranty_level ? String(card.warranty_level) : "", warranty_address: card.warranty_address ?? "",
           quantities: Object.fromEntries(card.tally_card_products.map((p) => [p.product_id, p.quantity])),
           lead_source_ids: card.tally_card_lead_sources.map((s) => s.lead_source_id),
           files: card.tally_card_files,

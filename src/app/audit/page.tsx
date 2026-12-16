@@ -219,7 +219,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
 async function loadDetail(supabase: Awaited<ReturnType<typeof createClient>>, id: string) {
   const { data: card } = await supabase
     .from("tally_cards")
-    .select("id, business_name, contract_number, sale_date, entry_month, customer_type, addendum, term_months, install_amount, rmr_amount, tcv, points, is_new_logo, is_late_entry, zip_code, comments, dealership_id, reps(first_name, last_name), dealerships(name), industries(name), tally_card_lead_sources(lead_sources(name)), tally_card_products(quantity, products(id, key, label, points, qualifies_new_logo, needs_audio_sensor)), tally_card_files(id, file_name, size_bytes), card_audit(status, new_logo_override, points_override, reason)")
+    .select("id, business_name, contract_number, sale_date, entry_month, customer_type, addendum, term_months, install_amount, rmr_amount, tcv, points, is_new_logo, is_late_entry, zip_code, comments, warranty_level, warranty_address, dealership_id, reps(first_name, last_name), dealerships(name), industries(name), tally_card_lead_sources(lead_sources(name)), tally_card_products(quantity, products(id, key, label, points, qualifies_new_logo, needs_audio_sensor)), tally_card_files(id, file_name, size_bytes), card_audit(status, new_logo_override, points_override, reason)")
     .eq("id", id).maybeSingle();
   if (!card) return null;
   const [{ data: similar }, { data: activity }] = await Promise.all([
@@ -237,7 +237,7 @@ async function loadDetail(supabase: Awaited<ReturnType<typeof createClient>>, id
     full: {
       business_name: card.business_name, rep: `${rep.first_name} ${rep.last_name}`,
       dealership: (card.dealerships as unknown as { name: string }).name,
-      zip_code: card.zip_code, comments: card.comments,
+      zip_code: card.zip_code, comments: card.comments, warranty_level: card.warranty_level, warranty_address: card.warranty_address,
       industry: (card.industries as unknown as { name: string } | null)?.name ?? null,
       leadSources: (card.tally_card_lead_sources as unknown as { lead_sources: { name: string } }[]).map((l) => l.lead_sources.name),
       customer_type: card.customer_type as CustomerType, addendum: card.addendum, contract_number: card.contract_number,

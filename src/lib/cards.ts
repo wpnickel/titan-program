@@ -34,7 +34,12 @@ export type CardPayload = {
   comments: string;
   products: { product_id: string; quantity: number }[];
   lead_source_ids: string[];
+  /** Only used while a Sonitrol Warranty is on the card. The level is one of WARRANTY_LEVELS, as text. */
+  warranty_level: string;
+  warranty_address: string;
 };
+
+export const WARRANTY_LEVELS = [5000, 10000, 15000, 20000, 25000] as const;
 
 export const MIN_NEW_LOGO = { rmr: 50, install: 250, term: 12 };
 export const UPLOAD_TCV = 15000;

@@ -57,6 +57,9 @@ export async function saveUser(_prev: ActionState, formData: FormData): Promise<
   let assigned: string[] = [];
   if (mode === "all") {
     scope = "all";
+  } else if (mode === "none") {
+    // The warranty council sees no cards at all: "assigned" with no dealerships assigned. They use the Warranties page only.
+    scope = "assigned";
   } else if (mode === "one") {
     if (dealershipIds.length !== 1) return { error: "Choose the dealership." };
     scope = needsRep(preset) ? "own" : "dealership";

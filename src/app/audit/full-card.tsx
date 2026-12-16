@@ -11,6 +11,7 @@ export type FullCardData = {
   term_months: number; install_amount: number; rmr_amount: number; tcv: number; points: number; comments: string | null;
   products: { id: string; key: string; label: string; points: number; qualifies_new_logo: boolean; needs_audio_sensor: boolean; quantity: number }[];
   files: { id: string; file_name: string; size_bytes: number }[];
+  warranty_level: number | null; warranty_address: string | null;
 };
 
 const fmtDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
@@ -112,6 +113,9 @@ export function FullCard({ card, tags }: { card: FullCardData; tags: string[] })
                     {counts ? `${p.points} ${p.points === 1 ? "pt" : "pts"}` : "No points"}
                   </span>
                   {missingAudio && <span className="text-xs font-semibold text-[#7A4B00]">Needs an audio sensor on the card</span>}
+                  {p.key === "warranty" && (card.warranty_level
+                    ? <span className="text-xs text-[#3A3D42]"><b>${card.warranty_level / 1000}k</b> at {card.warranty_address}</span>
+                    : <span className="text-xs text-[#5B5F66]">No level or address on this card</span>)}
                 </div>
               );
             })}

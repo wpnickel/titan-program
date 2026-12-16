@@ -10,6 +10,7 @@ export const ROLE_LABELS = {
   team_admin: "Team Admin (entry-only)",
   manager_owner: "Manager / Owner",
   super_admin: "Super admin",
+  warranty_council: "Warranty council",
 } as const;
 
 /** The signed-in frame: slim left menu (collapsible) beside the page. Every signed-in page sits inside it. */
@@ -17,11 +18,12 @@ export async function AppShell({ profile, children }: { profile: Profile; childr
   const collapsed = (await cookies()).get("titan_nav")?.value === "collapsed";
   const isAdmin = profile.preset === "super_admin";
   const unread = isAdmin ? ((await (await createClient()).from("alerts").select("id", { count: "exact", head: true }).is("read_at", null)).count ?? 0) : 0;
-  const items: NavItem[] = [
+  const council = profile.preset === "warranty_council";
+  const items: NavItem[] = council ? [{ label: "Warranties", href: "/warranties", icon: "warranty" }] : [
     { label: "Home", href: "/", icon: "home" },
     { label: "Tally cards", href: "/cards", icon: "cards" },
     ...(isAdmin || profile.can_report ? [{ label: "Reports", href: "/reports", icon: "reports" as const }] : []),
-    ...(isAdmin ? [{ label: "Audit", href: "/audit", icon: "audit" as const, badge: unread }, { label: "Admin", href: "/admin/users", icon: "admin" as const }] : []),
+    ...(isAdmin ? [{ label: "Audit", href: "/audit", icon: "audit" as const, badge: unread }, { label: "Warranties", href: "/warranties", icon: "warranty" as const }, { label: "Admin", href: "/admin/users", icon: "admin" as const }] : []),
   ];
   return (
     <div className="min-h-screen lg:flex">

@@ -43,6 +43,7 @@ export function UserForm({ dealerships, reps, initial }: { dealerships: Dealersh
     setPreset(p);
     setToggles(PRESET_DEFAULTS[p]);
     if (dealershipMode(p) === "one") setSelected((s) => s.slice(0, 1));
+    if (dealershipMode(p) === "none") setSelected([]);
     if (!needsRep(p)) setRepId("");
   }
 

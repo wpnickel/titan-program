@@ -1,7 +1,7 @@
 // Role presets and permission toggles. Shared by the users screen and the server action
 // so the screen and the saved result always follow the same rules.
 
-export const PRESETS = ["salesperson_view", "salesperson_enters", "team_admin", "manager_owner", "super_admin"] as const;
+export const PRESETS = ["salesperson_view", "salesperson_enters", "team_admin", "manager_owner", "super_admin", "warranty_council"] as const;
 export type Preset = (typeof PRESETS)[number];
 
 export const PRESET_LABELS: Record<Preset, string> = {
@@ -10,6 +10,7 @@ export const PRESET_LABELS: Record<Preset, string> = {
   team_admin: "Team Admin (entry-only)",
   manager_owner: "Manager / Owner",
   super_admin: "Super admin",
+  warranty_council: "Warranty council",
 };
 
 export const PRESET_NOTES: Record<Preset, string> = {
@@ -18,6 +19,7 @@ export const PRESET_NOTES: Record<Preset, string> = {
   team_admin: "Enters cards for the whole dealership. Cannot compete.",
   manager_owner: "Sees their dealership or dealerships. Cannot compete.",
   super_admin: "Full access to everything.",
+  warranty_council: "Sees only the Warranties page, and only for months that have been finalized. Approves warranties. No access to tally cards.",
 };
 
 export const TOGGLE_KEYS = [
@@ -55,11 +57,14 @@ export const PRESET_DEFAULTS: Record<Preset, Toggles> = {
   team_admin: { ...off, can_enter_for_dealership: true },
   manager_owner: { ...off, can_report: true },
   super_admin: { ...off, can_enter_for_dealership: true, can_report: true, can_ai_search: true, can_ai_export: true },
+  warranty_council: { ...off },
 };
 
 /** Toggles that are always off for a preset (Team Admins and managers cannot compete; Team Admins get no AI). */
 export function lockedOff(preset: Preset): ToggleKey[] {
   switch (preset) {
+    case "warranty_council":
+      return [...TOGGLE_KEYS];
     case "team_admin":
       return ["participates_in_rankings", "can_ai_search", "can_ai_export", "can_enter_own"];
     case "manager_owner":
@@ -73,9 +78,9 @@ export function lockedOff(preset: Preset): ToggleKey[] {
 /** Competing presets must be linked to a rep. */
 export const needsRep = (preset: Preset) => preset === "salesperson_view" || preset === "salesperson_enters";
 
-/** How many dealerships a preset covers: one, several, or all (super admin). */
-export const dealershipMode = (preset: Preset): "one" | "many" | "all" =>
-  preset === "manager_owner" ? "many" : preset === "super_admin" ? "all" : "one";
+/** How many dealerships a preset covers: one, several, all (super admin), or none (warranty council). */
+export const dealershipMode = (preset: Preset): "one" | "many" | "all" | "none" =>
+  preset === "manager_owner" ? "many" : preset === "super_admin" ? "all" : preset === "warranty_council" ? "none" : "one";
 
 export function applyRules(preset: Preset, toggles: Toggles): Toggles {
   const t = { ...toggles };

@@ -10,7 +10,7 @@ export type Profile = {
   first_name: string;
   last_name: string;
   title: string | null;
-  preset: "salesperson_view" | "salesperson_enters" | "team_admin" | "manager_owner" | "super_admin";
+  preset: "salesperson_view" | "salesperson_enters" | "team_admin" | "manager_owner" | "super_admin" | "warranty_council";
   scope: "own" | "dealership" | "assigned" | "all";
   active: boolean;
   rep_id: string | null;
@@ -38,6 +38,13 @@ export async function getActiveProfile(userId: string): Promise<Profile | null> 
  * an active profile, and a verified device (email code done). Otherwise they go back to sign in.
  */
 export async function requireUser(): Promise<Profile> {
+  const profile = await requireAnyUser();
+  // The warranty council only has the Warranties page.
+  if (profile.preset === "warranty_council") redirect("/warranties");
+  return profile;
+}
+
+async function requireAnyUser(): Promise<Profile> {
   const user = await getPasswordSessionUser();
   if (!user) redirect("/login");
   const profile = await getActiveProfile(user.id);
@@ -52,5 +59,12 @@ export async function requireUser(): Promise<Profile> {
 export async function requireSuperAdmin(): Promise<Profile> {
   const profile = await requireUser();
   if (profile.preset !== "super_admin") redirect("/");
+  return profile;
+}
+
+/** For the Warranties page: the warranty council and super admins. */
+export async function requireWarrantyAccess(): Promise<Profile> {
+  const profile = await requireAnyUser();
+  if (profile.preset !== "super_admin" && profile.preset !== "warranty_council") redirect("/");
   return profile;
 }

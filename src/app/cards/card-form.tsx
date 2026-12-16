@@ -309,6 +309,14 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
     <label htmlFor={id} className={ui.label}>{text}{extra}</label>
   );
   const sourceNames = leadSources;
+  const residentialId = industries.find((i) => i.name.toLowerCase() === "residential")?.id;
+  /** Choosing Residential also picks the Residential industry. Moving away from it clears that pick again. */
+  function chooseType(t: CustomerType) {
+    setType(t);
+    if (!residentialId) return;
+    if (t === "residential") setIndustry(residentialId);
+    else if (type === "residential" && industry === residentialId) setIndustry("");
+  }
 
   return (
     <>
@@ -345,7 +353,7 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
                   options={[...months].reverse().map((m, _i, all) => ({ value: m, label: monthName(m, new Set(all.map((x) => x.slice(0, 4))).size > 1) }))} />
               </div>
             </div>
-            <Segmented label="Customer type" value={type} onChange={setType} options={CUSTOMER_TYPES} tall />
+            <Segmented label="Customer type" value={type} onChange={chooseType} options={CUSTOMER_TYPES} tall />
             <div className="flex flex-wrap gap-4">
               <div className="min-w-[260px] flex-[2_1_320px]">
                 {label("biz", "Business name")}
@@ -370,15 +378,21 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
               </div>
             </div>
             <div>
-              <div className={ui.label}>Lead source <span className="font-medium text-[#5B5F66]">(pick at least one)</span></div>
-              <div className="flex flex-wrap gap-2">
+              <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2">
+                <span className="text-[13px] font-semibold text-[#3A3D42]">Lead source <span className="font-medium text-[#5B5F66]">(pick at least one)</span></span>
+                <span className={`text-xs font-semibold ${sources.size ? "text-[#1F7A3D]" : "text-[#5B5F66]"}`}>{sources.size ? `${sources.size} selected` : "None selected"}</span>
+              </div>
+              <div role="group" aria-label="Lead source" className="grid grid-cols-2 gap-2 rounded-[14px] bg-[#F5F5F6] p-2 sm:grid-cols-3 lg:grid-cols-4">
                 {sourceNames.map((s) => {
                   const on = sources.has(s.id);
                   return (
                     <button key={s.id} type="button" aria-pressed={on}
                       onClick={() => setSources((cur) => { const n = new Set(cur); if (on) n.delete(s.id); else n.add(s.id); return n; })}
-                      className={`h-[38px] cursor-pointer rounded-full border px-3.5 text-[13px] font-semibold transition ${on ? "border-[#111214] bg-[#111214] text-white" : "border-[#CFD1D6] bg-white text-[#3A3D42] hover:border-[#111214]"}`}>
-                      {s.name}
+                      className={`flex min-h-[46px] cursor-pointer items-center gap-2.5 rounded-xl border-2 px-3 py-2 text-left text-[13px] font-bold leading-tight transition ${on ? "border-[#111214] bg-white text-[#111214] shadow-sm" : "border-transparent bg-white text-[#3A3D42] hover:border-[#CFD1D6]"}`}>
+                      <span aria-hidden className={`flex size-5 shrink-0 items-center justify-center rounded-md border-2 transition ${on ? "border-[#C8173F] bg-[#C8173F]" : "border-[#B8BBC2] bg-white"}`}>
+                        {on && <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>}
+                      </span>
+                      <span className="min-w-0 break-words">{s.name.replace(/\//g, "/\u200b")}</span>
                     </button>
                   );
                 })}

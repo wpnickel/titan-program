@@ -7,7 +7,7 @@ import { WarningDialog } from "@/components/dialog";
 import { Pill, ui } from "@/components/ui";
 import { defaultSaleDate } from "@/lib/sale-date";
 import {
-  CUSTOMER_TYPES, MAX_UPLOAD_BYTES, UPLOAD_TCV, money, needsUpload, newLogoChecks, previewPoints, tcvOf,
+  CUSTOMER_TYPES, MAX_UPLOAD_BYTES, UPLOAD_TCV, WARRANTY_LEVELS, money, needsUpload, newLogoChecks, previewPoints, tcvOf,
   type CardPayload, type CustomerType, type FileInfo, type Option, type ProductInfo, type RepOption,
 } from "@/lib/cards";
 import { deleteCard, finishUpload, findSimilar, prepareUpload, removeFile, saveCard, submitCard } from "./actions";
@@ -16,7 +16,7 @@ export type CardFormProps = {
   initial: {
     id?: string; submitted: boolean; rep_id: string; entry_month: string; sale_date: string; business_name: string;
     zip_code: string; industry_id: string; customer_type: CustomerType; addendum: boolean; contract_number: string;
-    term_months: string; install_amount: string; rmr_amount: string; comments: string;
+    term_months: string; install_amount: string; rmr_amount: string; comments: string; warranty_level: string; warranty_address: string;
     quantities: Record<string, number>; lead_source_ids: string[]; files: FileInfo[];
   };
   reps: RepOption[];
@@ -30,7 +30,7 @@ export type CardFormProps = {
 };
 
 type Step = "similar" | "short" | "residential";
-type Dialog = Step | "pdf" | "delete" | "saved" | null;
+type Dialog = Step | "pdf" | "delete" | "saved" | "warranty" | null;
 
 const monthName = (iso: string, withYear = false) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", ...(withYear ? { year: "numeric" } : {}), timeZone: "UTC" });
@@ -39,6 +39,48 @@ const num = (s: string) => {
   return Number.isFinite(n) && n > 0 ? n : 0;
 };
 const fileSize = (b: number) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
+
+/** Asks for the warranty level and the address where the warrantied system is installed. */
+function WarrantyDialog({ open, draft, onChange, onSave, onCancel, canSkip }: {
+  open: boolean; draft: { level: string; addr: string }; onChange: (d: { level: string; addr: string }) => void;
+  onSave: () => void; onCancel: () => void; canSkip: boolean;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = ref.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+  const ready = draft.level !== "" && draft.addr.trim() !== "";
+  return (
+    <dialog ref={ref} aria-labelledby="warranty-title" onCancel={(e) => { e.preventDefault(); onCancel(); }}
+      className="m-auto w-[min(560px,calc(100vw-32px))] rounded-[22px] bg-white p-7 text-[#111214] shadow-[0_18px_40px_rgba(17,18,20,0.16)] backdrop:bg-[#111214]/50">
+      <h2 id="warranty-title" className="text-xl font-extrabold">Warranty details</h2>
+      <p className="mt-1 text-[15px] text-[#3A3D42]">The warranty council reviews these each month. Choose the level and enter the address of the business where the warrantied system is installed.</p>
+      <div className="mt-4">
+        <div className={ui.label}>Warranty level</div>
+        <div role="group" aria-label="Warranty level" className="grid grid-cols-5 gap-1.5 rounded-xl bg-[#F0F0F2] p-1">
+          {WARRANTY_LEVELS.map((n) => (
+            <button key={n} type="button" aria-pressed={draft.level === String(n)} onClick={() => onChange({ ...draft, level: String(n) })}
+              className={`h-[42px] cursor-pointer rounded-[9px] text-sm font-bold transition ${draft.level === String(n) ? "bg-[#111214] text-white" : "text-[#3A3D42] hover:bg-white/70"}`}>
+              ${n / 1000}k
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="mt-4">
+        <label className={ui.label} htmlFor="warranty-address">Address of the installed system</label>
+        <input id="warranty-address" value={draft.addr} onChange={(e) => onChange({ ...draft, addr: e.target.value })} autoComplete="off"
+          placeholder="Street, city, state, ZIP" className={ui.input} />
+      </div>
+      <div className="mt-5 flex flex-wrap justify-end gap-2.5">
+        <button type="button" onClick={onCancel} className="h-[46px] cursor-pointer rounded-xl border border-[#111214] bg-white px-5 text-[15px] font-bold hover:bg-[#F5F5F6]">{canSkip ? "Close" : "Remove warranty"}</button>
+        <button type="button" onClick={onSave} disabled={!ready} className="h-[46px] cursor-pointer rounded-xl bg-[#C8173F] px-[22px] text-[15px] font-extrabold text-white hover:bg-[#9E1031] disabled:cursor-not-allowed disabled:opacity-50">Save details</button>
+      </div>
+    </dialog>
+  );
+}
 
 function Section({ title, aside, children }: { title: string; aside?: ReactNode; children: ReactNode }) {
   return (
@@ -97,6 +139,10 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
   const [rmr, setRmr] = useState(initial.rmr_amount);
   const [qty, setQty] = useState<Record<string, number>>(initial.quantities);
   const [comments, setComments] = useState(initial.comments);
+  const [wLevel, setWLevel] = useState(initial.warranty_level);
+  const [wAddr, setWAddr] = useState(initial.warranty_address);
+  // What is typed in the warranty popup until it is saved.
+  const [wDraft, setWDraft] = useState({ level: initial.warranty_level, addr: initial.warranty_address });
   const [files, setFiles] = useState<FileInfo[]>(initial.files);
   const [similar, setSimilar] = useState<{ name: string; firstSale: string }[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
@@ -116,6 +162,12 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
   const installN = num(install);
   const rmrN = num(rmr);
   const tcv = tcvOf(rmrN, termN, installN);
+  const warrantyId = products.find((p) => p.key === "warranty")?.id;
+  const hasWarranty = Boolean(warrantyId && (qty[warrantyId] ?? 0) > 0);
+  const warrantyDone = wLevel !== "" && wAddr.trim() !== "";
+  // An older card that already had a warranty but no details is not forced to add them.
+  const warrantyOptional = Boolean(initial.id && warrantyId && (initial.quantities[warrantyId] ?? 0) > 0 && initial.warranty_level === "");
+  const warrantyMissing = hasWarranty && !warrantyDone && !warrantyOptional;
   const points = useMemo(() => previewPoints(products, qty, termN), [products, qty, termN]);
   const qualifying = products.filter((p) => p.qualifies_new_logo && (qty[p.id] ?? 0) > 0).map((p) => p.label.replace(/\s*\(.*\)$/, ""));
   const checks = newLogoChecks({ type, addendum, qualifying, rmr: rmrN, install: installN, term: termN, similar: similar[0]?.name ?? null });
@@ -140,6 +192,7 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
     install_amount: installN, rmr_amount: rmrN, comments: comments.trim(),
     products: Object.entries(qty).filter(([, q]) => q > 0).map(([product_id, quantity]) => ({ product_id, quantity })),
     lead_source_ids: [...sources],
+    warranty_level: hasWarranty ? wLevel : "", warranty_address: hasWarranty ? wAddr.trim() : "",
   });
 
   /** Save the card as it stands and remember its id. */
@@ -154,12 +207,26 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
     return r.id;
   }
 
+  function openWarranty() {
+    setWDraft({ level: wLevel, addr: wAddr });
+    setDialog("warranty");
+  }
+  function saveWarranty() {
+    setWLevel(wDraft.level); setWAddr(wDraft.addr.trim()); setDialog(null);
+  }
+  /** Closing the popup without details takes the warranty off the card again, unless this is an older card that never had them. */
+  function cancelWarranty() {
+    setDialog(null);
+    if (warrantyId && !warrantyDone && !warrantyOptional) setQty((cur) => ({ ...cur, [warrantyId]: 0 }));
+  }
+
   async function saveDraft() {
     setMessage(null);
     if (editNeedsPdf) {
       setMessage({ kind: "error", text: "This card now needs a PDF (new logos, residential, and contracts of $15,000 or more). Add the PDF below, then save your changes." });
       return;
     }
+    if (warrantyMissing) { openWarranty(); return; }
     setBusy("save");
     const id = await persist();
     if (id) { setMessage({ kind: "ok", text: submitted ? "Changes saved." : "Draft saved. Submit it when it is ready." }); tellAudit(); }
@@ -168,6 +235,7 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
 
   function attemptSubmit() {
     setMessage(null);
+    if (warrantyMissing) { openWarranty(); return; }
     if (!industry || sources.size === 0 || !contract.trim()) {
       setMessage({ kind: "error", text: "Choose an industry and at least one lead source, and enter the contract number." });
       return;
@@ -359,7 +427,12 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
             <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-3">
               {products.map((p) => {
                 const q = qty[p.id] ?? 0;
-                const set = (n: number) => setQty((cur) => ({ ...cur, [p.id]: Math.max(0, Math.min(999, n)) }));
+                const set = (n: number) => {
+                  const next = Math.max(0, Math.min(999, n));
+                  setQty((cur) => ({ ...cur, [p.id]: next }));
+                  // Adding a warranty asks for its level and address.
+                  if (p.key === "warranty" && q === 0 && next > 0) { setWDraft({ level: wLevel, addr: wAddr }); setDialog("warranty"); }
+                };
                 return (
                   <div key={p.id} className={`flex min-w-0 flex-col justify-between gap-2.5 rounded-[14px] border-2 p-3.5 ${q > 0 ? "border-[#111214] bg-white" : "border-[#E6E7EA] bg-[#FAFAFB]"}`}>
                     <div className="flex items-start justify-between gap-2">
@@ -377,6 +450,14 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
                         <button type="button" aria-label={`Increase ${p.label}`} onClick={() => set(q + 1)} className="size-8 cursor-pointer rounded-lg border border-[#CFD1D6] bg-white text-base font-bold hover:border-[#111214]">+</button>
                       </span>
                     </div>
+                    {p.key === "warranty" && q > 0 && (
+                      <div className="flex items-start justify-between gap-2 border-t border-[#E6E7EA] pt-2.5 text-[13px]">
+                        {warrantyDone
+                          ? <span className="min-w-0"><span className="font-bold">{money(Number(wLevel))} warranty</span><span className="block truncate text-[#5B5F66]">{wAddr}</span></span>
+                          : <span className={`font-semibold ${warrantyOptional ? "text-[#5B5F66]" : "text-[#9E1031]"}`}>{warrantyOptional ? "No warranty details on this older card." : "Add the warranty level and address."}</span>}
+                        {!readOnly && <button type="button" onClick={openWarranty} className="shrink-0 cursor-pointer font-bold !text-[#C8173F] hover:underline">{warrantyDone ? "Edit" : "Add"}</button>}
+                      </div>
+                    )}
                   </div>
                 );
               })}
@@ -488,6 +569,7 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
         </aside>
       </fieldset>
 
+      <WarrantyDialog open={dialog === "warranty"} draft={wDraft} onChange={setWDraft} onSave={saveWarranty} onCancel={cancelWarranty} canSkip={warrantyOptional} />
       <WarningDialog open={dialog === "similar"} title="Check this new logo"
         secondary="Not a new logo" primary="Yes, it is a new logo"
         onSecondary={() => { setType("existing"); nextStep(); }} onPrimary={nextStep}>

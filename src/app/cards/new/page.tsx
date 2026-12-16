@@ -25,7 +25,7 @@ export default async function NewCardPage({ searchParams }: { searchParams: Prom
             initial={{
               submitted: false, rep_id: lists.reps.length === 1 ? lists.reps[0]!.id : "", entry_month: entryMonth,
               sale_date: defaultSaleDate(entryMonth, today), business_name: "", zip_code: "", industry_id: "", customer_type: "existing", addendum: false,
-              contract_number: "", term_months: "", install_amount: "", rmr_amount: "", comments: "", quantities: {},
+              contract_number: "", term_months: "", install_amount: "", rmr_amount: "", comments: "", warranty_level: "", warranty_address: "", quantities: {},
               lead_source_ids: [], files: [],
             }}
           />

@@ -39,7 +39,7 @@ function Field({ label, children, warn }: { label: string; children: ReactNode; 
   );
 }
 
-const blank = <span className="font-medium text-[#8E929A]">Not entered</span>;
+const blank = <span className="font-medium text-[#8E929A]">Not Entered</span>;
 
 /** The whole tally card, read-only, in the same order as the entry form, so every part can be audited in one place. */
 export function FullCard({ card, tags }: { card: FullCardData; tags: string[] }) {
@@ -50,13 +50,13 @@ export function FullCard({ card, tags }: { card: FullCardData; tags: string[] })
   const shownTags = tags.filter((t) => t !== "new_logo" && t !== "residential" && t !== "late_entry" && t !== "missing_pdf" && t !== "under_12");
 
   return (
-    <article aria-label="Tally card" className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto rounded-[18px] border border-[#E6E7EA] bg-white">
+    <article aria-label="Tally Card" className="flex min-h-0 min-w-0 flex-1 flex-col overflow-y-auto rounded-[18px] border border-[#E6E7EA] bg-white">
       <header className="sticky top-0 z-10 flex flex-wrap items-start justify-between gap-3 bg-white px-5 py-3.5">
         <div className="min-w-0">
           <h2 className="text-2xl font-extrabold tracking-tight">{card.business_name}</h2>
           <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-sm text-[#5B5F66]">
             <Pill tone={card.customer_type === "new_logo" ? "dark" : "light"}>{TYPE_LABELS[card.customer_type]}{card.addendum ? " · addendum" : ""}</Pill>
-            {card.is_late_entry && <Pill tone="crimson">Late entry</Pill>}
+            {card.is_late_entry && <Pill tone="crimson">Late Entry</Pill>}
             {shownTags.map((t) => <Pill key={t} tone="amber">{REASONS[t]?.tag ?? t}</Pill>)}
           </div>
         </div>
@@ -72,13 +72,13 @@ export function FullCard({ card, tags }: { card: FullCardData; tags: string[] })
         <div className="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-x-5 gap-y-3">
           <Field label="Salesperson">{card.rep}</Field>
           <Field label="Dealership">{card.dealership}</Field>
-          <Field label="Customer type">{TYPE_LABELS[card.customer_type]}</Field>
-          <Field label="ZIP code">{card.zip_code || blank}</Field>
+          <Field label="Customer Type">{TYPE_LABELS[card.customer_type]}</Field>
+          <Field label="ZIP Code">{card.zip_code || blank}</Field>
           <Field label="Industry">{card.industry || blank}</Field>
-          <Field label="Entered in">{monthLabel(card.entry_month)}</Field>
+          <Field label="Entered In">{monthLabel(card.entry_month)}</Field>
         </div>
         <div>
-          <div className="text-xs font-semibold text-[#5B5F66]">Lead source</div>
+          <div className="text-xs font-semibold text-[#5B5F66]">Lead Source</div>
           {card.leadSources.length > 0
             ? <div className="mt-1.5 flex flex-wrap gap-1.5">{card.leadSources.map((s) => <span key={s} className="rounded-full border border-[#111214] px-3 py-1 text-[13px] font-bold">{s}</span>)}</div>
             : <div className="mt-0.5 text-[15px]">{blank}</div>}
@@ -87,17 +87,17 @@ export function FullCard({ card, tags }: { card: FullCardData; tags: string[] })
 
       <Section title="Contract">
         <div className="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-x-5 gap-y-3">
-          <Field label="Contract number">{card.contract_number || blank}</Field>
-          <Field label="Date of sale" warn={card.is_late_entry}>{fmtDate(card.sale_date)}{card.is_late_entry && <span className="block text-xs font-semibold">Before {monthLabel(card.entry_month)}: late entry</span>}</Field>
+          <Field label="Contract Number">{card.contract_number || blank}</Field>
+          <Field label="Date of Sale" warn={card.is_late_entry}>{fmtDate(card.sale_date)}{card.is_late_entry && <span className="block text-xs font-semibold">Before {monthLabel(card.entry_month)}: late entry</span>}</Field>
           <Field label="Addendum">{card.addendum ? "Yes" : "No"}</Field>
           <Field label="Term" warn={card.term_months < 12}>{card.term_months} months{card.term_months < 12 && <span className="block text-xs font-semibold">Under 12 months does not count</span>}</Field>
           <Field label="Installation">{money(Number(card.install_amount))}</Field>
           <Field label="RMR" warn={tags.includes("high_rmr")}>{money(Number(card.rmr_amount))}{tags.includes("high_rmr") && <span className="block text-xs font-semibold">More than 10% of the installation</span>}</Field>
-          <Field label="TCV (calculated)">{money(Number(card.tcv))}</Field>
+          <Field label="TCV (Calculated)">{money(Number(card.tcv))}</Field>
         </div>
       </Section>
 
-      <Section title="Products sold" aside={<span className="text-[13px] text-[#5B5F66]">Points count once per card, not per unit.</span>}>
+      <Section title="Products Sold" aside={<span className="text-[13px] text-[#5B5F66]">Points count once per card, not per unit.</span>}>
         {card.products.length > 0 ? (
           <div className="grid grid-cols-[repeat(auto-fill,minmax(210px,1fr))] gap-2.5">
             {card.products.map((p) => {
@@ -110,7 +110,7 @@ export function FullCard({ card, tags }: { card: FullCardData; tags: string[] })
                     <span className="shrink-0 rounded-full bg-[#111214] px-2 py-0.5 text-xs font-bold text-white">× {p.quantity}</span>
                   </div>
                   <span className={`w-fit whitespace-nowrap rounded-full px-[9px] py-[3px] text-xs font-bold ${counts ? "bg-[#FBE3E9] text-[#9E1031]" : "bg-[#F0F0F2] text-[#5B5F66]"}`}>
-                    {counts ? `${p.points} ${p.points === 1 ? "pt" : "pts"}` : "No points"}
+                    {counts ? `${p.points} ${p.points === 1 ? "pt" : "pts"}` : "No Points"}
                   </span>
                   {missingAudio && <span className="text-xs font-semibold text-[#7A4B00]">Needs an audio sensor on the card</span>}
                   {p.key === "warranty" && (card.warranty_level
@@ -129,9 +129,9 @@ export function FullCard({ card, tags }: { card: FullCardData; tags: string[] })
         </div>
       </Section>
 
-      <Section title="Supporting documents"
+      <Section title="Supporting Documents"
         aside={needsPdf
-          ? <span className="rounded-full bg-[#FFF4DC] px-2.5 py-1 text-xs font-semibold text-[#7A4B00]">Required for this card</span>
+          ? <span className="rounded-full bg-[#FFF4DC] px-2.5 py-1 text-xs font-semibold text-[#7A4B00]">Required for This Card</span>
           : <span className="text-[13px] text-[#5B5F66]">Required for new logos, residential, and contracts of {money(UPLOAD_TCV)} or more</span>}>
         {card.files.length > 0 ? (
           <ul className="flex flex-col gap-2">

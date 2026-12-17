@@ -24,7 +24,7 @@ export function PdfViewer({ files, initialId }: { files: File[]; initialId?: str
       )}
       <div className="flex items-center justify-between gap-2 text-[13px] text-[#5B5F66]">
         <span className="min-w-0 truncate font-semibold">{file.file_name}</span>
-        <a href={src} target="_blank" rel="noreferrer" className="h-[30px] shrink-0 rounded-lg border border-[#CFD1D6] bg-white px-2.5 text-xs font-semibold leading-[28px] !text-[#111214] hover:bg-[#F5F5F6]">Open in new tab</a>
+        <a href={src} target="_blank" rel="noreferrer" className="h-[30px] shrink-0 rounded-lg border border-[#CFD1D6] bg-white px-2.5 text-xs font-semibold leading-[28px] !text-[#111214] hover:bg-[#F5F5F6]">Open in New Tab</a>
       </div>
       <iframe key={file.id} src={src} title={file.file_name} className="min-h-[520px] w-full flex-1 rounded-xl border border-[#E6E7EA] bg-[#DCDEE2]" />
     </div>

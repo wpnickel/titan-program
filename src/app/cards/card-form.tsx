@@ -56,11 +56,11 @@ function WarrantyDialog({ open, draft, onChange, onSave, onCancel, canSkip }: {
   return (
     <dialog ref={ref} aria-labelledby="warranty-title" onCancel={(e) => { e.preventDefault(); onCancel(); }}
       className="m-auto w-[min(560px,calc(100vw-32px))] rounded-[22px] bg-white p-7 text-[#111214] shadow-[0_18px_40px_rgba(17,18,20,0.16)] backdrop:bg-[#111214]/50">
-      <h2 id="warranty-title" className="text-xl font-extrabold">Warranty details</h2>
+      <h2 id="warranty-title" className="text-xl font-extrabold">Warranty Details</h2>
       <p className="mt-1 text-[15px] text-[#3A3D42]">The warranty council reviews these each month. Choose the level and enter the address of the business where the warrantied system is installed.</p>
       <div className="mt-4">
-        <div className={ui.label}>Warranty level</div>
-        <div role="group" aria-label="Warranty level" className="grid grid-cols-5 gap-1.5 rounded-xl bg-[#F0F0F2] p-1">
+        <div className={ui.label}>Warranty Level</div>
+        <div role="group" aria-label="Warranty Level" className="grid grid-cols-5 gap-1.5 rounded-xl bg-[#F0F0F2] p-1">
           {WARRANTY_LEVELS.map((n) => (
             <button key={n} type="button" aria-pressed={draft.level === String(n)} onClick={() => onChange({ ...draft, level: String(n) })}
               className={`h-[42px] cursor-pointer rounded-[9px] text-sm font-bold transition ${draft.level === String(n) ? "bg-[#111214] text-white" : "text-[#3A3D42] hover:bg-white/70"}`}>
@@ -70,13 +70,13 @@ function WarrantyDialog({ open, draft, onChange, onSave, onCancel, canSkip }: {
         </div>
       </div>
       <div className="mt-4">
-        <label className={ui.label} htmlFor="warranty-address">Address of the installed system</label>
+        <label className={ui.label} htmlFor="warranty-address">Address of the Installed System</label>
         <input id="warranty-address" value={draft.addr} onChange={(e) => onChange({ ...draft, addr: e.target.value })} autoComplete="off"
           placeholder="Street, city, state, ZIP" className={ui.input} />
       </div>
       <div className="mt-5 flex flex-wrap justify-end gap-2.5">
-        <button type="button" onClick={onCancel} className="h-[46px] cursor-pointer rounded-xl border border-[#111214] bg-white px-5 text-[15px] font-bold hover:bg-[#F5F5F6]">{canSkip ? "Close" : "Remove warranty"}</button>
-        <button type="button" onClick={onSave} disabled={!ready} className="h-[46px] cursor-pointer rounded-xl bg-[#C8173F] px-[22px] text-[15px] font-extrabold text-white hover:bg-[#9E1031] disabled:cursor-not-allowed disabled:opacity-50">Save details</button>
+        <button type="button" onClick={onCancel} className="h-[46px] cursor-pointer rounded-xl border border-[#111214] bg-white px-5 text-[15px] font-bold hover:bg-[#F5F5F6]">{canSkip ? "Close" : "Remove Warranty"}</button>
+        <button type="button" onClick={onSave} disabled={!ready} className="h-[46px] cursor-pointer rounded-xl bg-[#C8173F] px-[22px] text-[15px] font-extrabold text-white hover:bg-[#9E1031] disabled:cursor-not-allowed disabled:opacity-50">Save Details</button>
       </div>
     </dialog>
   );
@@ -325,9 +325,9 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
   return (
     <>
       <div className="flex flex-wrap items-center gap-3.5">
-        <h1 className={`${embedded ? "text-2xl" : "text-[30px]"} font-extrabold tracking-tight`}>{initial.id ? "Tally card" : cardId ? "Tally card" : "New tally card"}</h1>
+        <h1 className={`${embedded ? "text-2xl" : "text-[30px]"} font-extrabold tracking-tight`}>{initial.id ? "Tally Card" : cardId ? "Tally Card" : "New Tally Card"}</h1>
         <Pill tone={submitted ? "green" : "light"}>{submitted ? "Submitted" : "Draft"}</Pill>
-        {isLate && <Pill tone="crimson">Late entry</Pill>}
+        {isLate && <Pill tone="crimson">Late Entry</Pill>}
         <span className="text-[13px] text-[#5B5F66]">{rep ? `${rep.dealership} · ` : ""}entering for {monthName(month, true)}</span>
       </div>
 
@@ -342,7 +342,7 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
               <div className="min-w-[240px] flex-1">
                 {label("rep", "Rep")}
                 <select id="rep" value={repId} onChange={(e) => setRepId(e.target.value)} className={ui.input}>
-                  {!rep && <option value={repId}>Choose a salesperson</option>}
+                  {!rep && <option value={repId}>Choose a Salesperson</option>}
                   {dealershipNames.length > 1
                     ? dealershipNames.map((d) => (
                         <optgroup key={d} label={d}>
@@ -353,14 +353,14 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
                 </select>
               </div>
               <div className="min-w-[240px] flex-1">
-                <Segmented label="Entry month" value={month} onChange={changeMonth}
+                <Segmented label="Entry Month" value={month} onChange={changeMonth}
                   options={[...months].reverse().map((m, _i, all) => ({ value: m, label: monthName(m, new Set(all.map((x) => x.slice(0, 4))).size > 1) }))} />
               </div>
             </div>
-            <Segmented label="Customer type" value={type} onChange={chooseType} options={CUSTOMER_TYPES} tall />
+            <Segmented label="Customer Type" value={type} onChange={chooseType} options={CUSTOMER_TYPES} tall />
             <div className="flex flex-wrap gap-4">
               <div className="min-w-[260px] flex-[2_1_320px]">
-                {label("biz", "Business name")}
+                {label("biz", "Business Name")}
                 <input id="biz" value={name} onChange={(e) => setName(e.target.value)} maxLength={200} autoComplete="off"
                   className={`${ui.input} ${type === "new_logo" && !addendum && similar.length ? "!border-2 !border-[#B7791F]" : ""}`} />
                 {type === "new_logo" && !addendum && similar.length > 0 && (
@@ -370,14 +370,14 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
                 )}
               </div>
               <div className="min-w-[120px] flex-[1_1_140px]">
-                {label("zip", "Zip code")}
+                {label("zip", "Zip Code")}
                 <input id="zip" value={zip} onChange={(e) => setZip(e.target.value)} inputMode="numeric" maxLength={10} className={ui.input} />
               </div>
               <div className="min-w-[180px] flex-[1_1_200px]">
                 {label("ind", "Industry")}
                 <select id="ind" value={industry} onChange={(e) => setIndustry(e.target.value)} disabled={industryLocked}
                   className={`${ui.input} ${industryLocked ? "cursor-not-allowed bg-[#F5F5F6] text-[#5B5F66]" : ""}`}>
-                  <option value="">Choose an industry</option>
+                  <option value="">Choose an Industry</option>
                   {industries.map((i) => <option key={i.id} value={i.id}>{i.name}</option>)}
                 </select>
                 {industryLocked && <p className="mt-1.5 text-xs text-[#5B5F66]">Residential sales are always Residential.</p>}
@@ -385,10 +385,10 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
             </div>
             <div>
               <div className="mb-1.5 flex flex-wrap items-baseline justify-between gap-2">
-                <span className="text-[13px] font-semibold text-[#3A3D42]">Lead source <span className="font-medium text-[#5B5F66]">(pick at least one)</span></span>
+                <span className="text-[13px] font-semibold text-[#3A3D42]">Lead Source <span className="font-medium text-[#5B5F66]">(pick at least one)</span></span>
                 <span className={`text-xs font-semibold ${sources.size ? "text-[#1F7A3D]" : "text-[#5B5F66]"}`}>{sources.size ? `${sources.size} selected` : "None selected"}</span>
               </div>
-              <div role="group" aria-label="Lead source" className="grid grid-cols-2 gap-2 rounded-[14px] bg-[#F5F5F6] p-2 sm:grid-cols-3 lg:grid-cols-4">
+              <div role="group" aria-label="Lead Source" className="grid grid-cols-2 gap-2 rounded-[14px] bg-[#F5F5F6] p-2 sm:grid-cols-3 lg:grid-cols-4">
                 {sourceNames.map((s) => {
                   const on = sources.has(s.id);
                   return (
@@ -409,11 +409,11 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
           <Section title="Contract">
             <div className="flex flex-wrap gap-4">
               <div className="min-w-[180px] flex-[1_1_200px]">
-                {label("cn", "Contract number")}
+                {label("cn", "Contract Number")}
                 <input id="cn" value={contract} onChange={(e) => setContract(e.target.value)} maxLength={60} className={ui.input} />
               </div>
               <div className="min-w-[180px] flex-[1_1_200px]">
-                {label("dos", "Date of sale")}
+                {label("dos", "Date of Sale")}
                 <input id="dos" type="date" value={saleDate} onChange={(e) => { setSaleDate(e.target.value); setSaleDateChosen(true); }} className={ui.input} />
                 {isLate && <p className="mt-1.5 text-xs font-semibold text-[#9E1031]">This sale is before {monthName(month)}, so it will be flagged as a late entry.</p>}
               </div>
@@ -425,7 +425,7 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
             </div>
             <div className="flex flex-wrap gap-4">
               <div className="min-w-[140px] flex-[1_1_160px]">
-                {label("term", "Term (months)")}
+                {label("term", "Term (Months)")}
                 <input id="term" ref={termInput} value={term} onChange={(e) => setTerm(e.target.value)} inputMode="numeric" className={ui.input} />
               </div>
               <div className="min-w-[140px] flex-[1_1_160px]">
@@ -458,11 +458,11 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
                     <div className="flex items-start justify-between gap-2">
                       <span className="text-sm font-bold">{p.label}</span>
                       <span className={`whitespace-nowrap rounded-full px-[9px] py-[3px] text-xs font-bold ${p.points ? "bg-[#FBE3E9] text-[#9E1031]" : "bg-[#F0F0F2] text-[#5B5F66]"}`}>
-                        {p.points ? `${p.points} ${p.points === 1 ? "pt" : "pts"}` : "No points"}
+                        {p.points ? `${p.points} ${p.points === 1 ? "pt" : "pts"}` : "No Points"}
                       </span>
                     </div>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs text-[#5B5F66]">{p.needs_audio_sensor ? "Needs audio sensors" : ""}</span>
+                      <span className="text-xs text-[#5B5F66]">{p.needs_audio_sensor ? "Needs Audio Sensors" : ""}</span>
                       <span className="inline-flex items-center gap-1">
                         <button type="button" aria-label={`Decrease ${p.label}`} onClick={() => set(q - 1)} className="size-8 cursor-pointer rounded-lg border border-[#CFD1D6] bg-white text-base font-bold hover:border-[#111214]">−</button>
                         <input aria-label={`${p.label} quantity`} value={q} inputMode="numeric" onChange={(e) => set(parseInt(e.target.value.replace(/\D/g, ""), 10) || 0)}
@@ -484,9 +484,9 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
             </div>
           </Section>
 
-          <Section title="Supporting documents"
+          <Section title="Supporting Documents"
             aside={uploadRequired
-              ? <span className="rounded-full bg-[#FFF4DC] px-2.5 py-1 text-[13px] font-semibold text-[#7A4B00]">Required for this card</span>
+              ? <span className="rounded-full bg-[#FFF4DC] px-2.5 py-1 text-[13px] font-semibold text-[#7A4B00]">Required for This Card</span>
               : <span className="text-[13px] text-[#5B5F66]">Required for new logos, residential, and contracts of {money(UPLOAD_TCV)} or more</span>}>
             <div
               onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
@@ -495,13 +495,13 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
               className={`flex flex-wrap items-center gap-4 rounded-[14px] border-2 border-dashed p-[22px] transition ${dragging ? "border-[#C8173F] bg-[#FBE7EC]" : "border-[#B8BBC2] bg-[#FAFAFB]"}`}>
               <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#111214" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M12 16V4M7 9l5-5 5 5M4 20h16" /></svg>
               <div className="min-w-[200px] flex-1">
-                <div className="text-[15px] font-bold">Drop PDF files here</div>
+                <div className="text-[15px] font-bold">Drop PDF Files Here</div>
                 <div className="text-[13px] text-[#5B5F66]">PDF only, up to 20 MB each. Add as many as you need; each stays a separate file.</div>
               </div>
               <input ref={fileInput} type="file" accept="application/pdf,.pdf" multiple hidden
                 onChange={(e) => { if (e.target.files) void addFiles(e.target.files); e.target.value = ""; }} />
               <button type="button" onClick={() => fileInput.current?.click()} disabled={busy === "upload"} className="h-[42px] cursor-pointer rounded-[10px] border border-[#111214] bg-white px-[18px] text-sm font-bold hover:bg-[#F5F5F6] disabled:opacity-60">
-                {busy === "upload" ? "Uploading…" : "Browse files"}
+                {busy === "upload" ? "Uploading…" : "Browse Files"}
               </button>
             </div>
             {files.length > 0 && (
@@ -519,7 +519,7 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
           </Section>
 
           <section className={`${ui.card} flex flex-col gap-2 p-6`}>
-            <label htmlFor="cm" className="text-lg font-extrabold">Contract comments <span className="text-[13px] font-medium text-[#5B5F66]">(optional)</span></label>
+            <label htmlFor="cm" className="text-lg font-extrabold">Contract Comments <span className="text-[13px] font-medium text-[#5B5F66]">(optional)</span></label>
             <textarea id="cm" rows={3} value={comments} onChange={(e) => setComments(e.target.value)} maxLength={2000}
               className="w-full rounded-[10px] border border-[#CFD1D6] p-3 text-[15px] font-medium outline-none focus:border-[#C8173F] focus:ring-4 focus:ring-[#C8173F]/10" />
           </section>
@@ -528,13 +528,13 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
         <aside className="flex min-w-0 max-w-[400px] flex-[1_1_320px] flex-col gap-5 lg:sticky lg:top-6">
           <section className="flex flex-col gap-[18px] rounded-[18px] bg-[#111214] p-6 text-white">
             <div>
-              <div className="text-[13px] font-semibold text-[#C9CBD0]">Total contract value</div>
+              <div className="text-[13px] font-semibold text-[#C9CBD0]">Total Contract Value</div>
               <div className="text-[40px] font-extrabold leading-tight tracking-tight tabular-nums">{money(tcv)}</div>
               <div className="text-[13px] text-[#C9CBD0]">{money(rmrN)} × {termN} months + {money(installN)} install</div>
             </div>
             <div className="h-px bg-[#3A3D42]" />
             <div>
-              <div className="text-[13px] font-semibold text-[#C9CBD0]">Points on this card</div>
+              <div className="text-[13px] font-semibold text-[#C9CBD0]">Points on This Card</div>
               <div className="text-[40px] font-extrabold leading-tight tracking-tight">{points.total}</div>
               <div className="text-[13px] leading-relaxed text-[#C9CBD0]">
                 {termN < 12 && termN >= 0 && points.lines.length > 0 ? "Contracts under 12 months do not count." : points.lines.length === 0 ? "No points yet." :
@@ -545,7 +545,7 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
 
           {type === "new_logo" && (
           <section className={`${ui.card} flex flex-col gap-3.5 p-6`}>
-            <h2 className="text-lg font-extrabold">New logo check</h2>
+            <h2 className="text-lg font-extrabold">New Logo Check</h2>
             <ul className="flex flex-col gap-3">
               {checks.map((c) => (
                 <li key={c.label} className="flex items-start gap-2.5">
@@ -568,21 +568,21 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
               )}
               {submitted ? (
                 <button type="button" onClick={() => void saveDraft()} disabled={busy !== null} className="h-[54px] cursor-pointer rounded-[14px] bg-[#C8173F] text-base font-extrabold text-white hover:bg-[#9E1031] disabled:opacity-60">
-                  {busy === "save" ? "Saving…" : "Save changes"}
+                  {busy === "save" ? "Saving…" : "Save Changes"}
                 </button>
               ) : (
                 <>
                   <button type="button" onClick={attemptSubmit} disabled={busy !== null} className="h-[54px] cursor-pointer rounded-[14px] bg-[#C8173F] text-base font-extrabold text-white hover:bg-[#9E1031] disabled:opacity-60">
-                    {busy === "submit" ? "Submitting…" : "Submit tally card"}
+                    {busy === "submit" ? "Submitting…" : "Submit Tally Card"}
                   </button>
                   <button type="button" onClick={() => void saveDraft()} disabled={busy !== null} className="h-[50px] cursor-pointer rounded-[14px] border border-[#111214] bg-white text-[15px] font-bold hover:bg-[#F5F5F6] disabled:opacity-60">
-                    {busy === "save" ? "Saving…" : "Save draft"}
+                    {busy === "save" ? "Saving…" : "Save Draft"}
                   </button>
                 </>
               )}
               <p className="text-center text-xs text-[#5B5F66]">You can edit this card until {monthName(month)} is locked.</p>
               {cardId && !embedded && (
-                <button type="button" onClick={() => setDialog("delete")} disabled={busy !== null} className="cursor-pointer text-[13px] font-semibold text-[#C8173F] hover:underline">Delete this card</button>
+                <button type="button" onClick={() => setDialog("delete")} disabled={busy !== null} className="cursor-pointer text-[13px] font-semibold text-[#C8173F] hover:underline">Delete This Card</button>
               )}
             </section>
           )}
@@ -590,7 +590,7 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
       </fieldset>
 
       <WarrantyDialog open={dialog === "warranty"} draft={wDraft} onChange={setWDraft} onSave={saveWarranty} onCancel={cancelWarranty} canSkip={warrantyOptional} />
-      <WarningDialog open={dialog === "similar"} title="Check this new logo"
+      <WarningDialog open={dialog === "similar"} title="Check This New Logo"
         secondary="Not a new logo" primary="Yes, it is a new logo"
         onSecondary={() => { setType("existing"); nextStep(); }} onPrimary={nextStep}>
         You have sold to a similar customer before: {similar[0]?.name} (first sold {similar[0] ? monthName(similar[0].firstSale, true) : ""}). Please verify this is a new logo. It will also be checked in audit.
@@ -600,7 +600,7 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
         onSecondary={() => { setDialog(null); setQueue([]); termInput.current?.focus(); }} onPrimary={nextStep}>
         This card will be saved but will not count in any category. Check that the term was entered correctly.
       </WarningDialog>
-      <WarningDialog open={dialog === "residential"} title="Residential sales need points"
+      <WarningDialog open={dialog === "residential"} title="Residential Sales Need Points"
         secondary="Add products" primary="Save anyway"
         onSecondary={() => { setDialog(null); setQueue([]); }} onPrimary={nextStep}>
         Residential sales only count toward Sonitrol points, and this card has none. Add a qualifying product or save as is.
@@ -609,7 +609,7 @@ export function CardForm({ initial, reps, months, industries, leadSources, produ
         secondary="Cancel" primary="Got it" onSecondary={() => setDialog(null)} onPrimary={() => setDialog(null)}>
         Convert the file to a PDF and add it again. You can attach as many PDFs as you need.
       </WarningDialog>
-      <WarningDialog open={dialog === "saved"} tone="success" title="Tally card submitted"
+      <WarningDialog open={dialog === "saved"} tone="success" title="Tally Card Submitted"
         secondary="Back to tally cards" primary="Add another tally card"
         // Close the dialog before leaving: Next keeps the page's state alive in the background, so an open dialog would come back the next time this card is opened.
         onSecondary={() => { setDialog(null); router.push(`/cards?month=${month}`); }}

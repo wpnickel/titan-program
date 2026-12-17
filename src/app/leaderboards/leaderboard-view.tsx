@@ -27,15 +27,15 @@ export function LeaderboardView({ tab, tabs, year, months, month, rows, cronus, 
     : `${monthLabel(month.month_start)}${tab.key === "overall" ? ": the four ranks added, lowest total leads" : ""}`;
   const available = new Map(months.map((m) => [Number(m.month_start.slice(5, 7)), m]));
   const groups = [
-    { label: "By month", items: tabs.filter((t) => t.group === "month") },
-    { label: "Year to date", items: tabs.filter((t) => t.group === "ytd") },
+    { label: "By Month", items: tabs.filter((t) => t.group === "month") },
+    { label: "Year to Date", items: tabs.filter((t) => t.group === "ytd") },
   ].filter((g) => g.items.length > 0);
 
   return (
     <>
       <div className="flex flex-wrap items-baseline gap-3.5">
-        <h1 className="text-[30px] font-extrabold tracking-tight">{securitas ? "Securitas leaderboards" : "Leaderboards"}</h1>
-        {securitas && <Pill tone="dark">Securitas only</Pill>}
+        <h1 className="text-[30px] font-extrabold tracking-tight">{securitas ? "Securitas Leaderboards" : "Leaderboards"}</h1>
+        {securitas && <Pill tone="dark">Securitas Only</Pill>}
         {preview && <Pill tone="amber">Preview: this month is not finalized</Pill>}
         <div className="flex-1" />
         <Link href="/" className="text-sm font-semibold !text-[#C8173F] hover:underline">← Home</Link>
@@ -43,7 +43,7 @@ export function LeaderboardView({ tab, tabs, year, months, month, rows, cronus, 
 
       <section className={`${ui.card} flex flex-col gap-5 p-5 sm:p-6`}>
         {hasSecuritasAccess && (
-          <div role="group" aria-label="Leaderboard group" className="flex w-fit gap-1 rounded-xl bg-[#F0F0F2] p-1">
+          <div role="group" aria-label="Leaderboard Group" className="flex w-fit gap-1 rounded-xl bg-[#F0F0F2] p-1">
             {[{ key: "", label: "Company" }, { key: "securitas", label: "Securitas" }].map((g) => (
               <Link key={g.key} href={href(tab.key === "cronus" && g.key ? "rmr" : tab.key, month?.month_start, g.key)}
                 aria-current={(securitas ? "securitas" : "") === g.key ? "page" : undefined}

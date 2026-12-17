@@ -30,7 +30,7 @@ export function TiebreakForm({ initial }: { initial: string[] }) {
 
   return (
     <div className="flex flex-col gap-4">
-      <ol className="flex flex-col gap-2" aria-label="Tie-breaker order">
+      <ol className="flex flex-col gap-2" aria-label="Tie-Breaker Order">
         {order.map((k, i) => (
           <li key={k} className="flex items-center gap-3 rounded-[14px] border border-[#E6E7EA] bg-white px-4 py-3">
             <span className={`flex size-8 shrink-0 items-center justify-center rounded-full text-sm font-extrabold ${i === 0 ? "bg-[#C8173F] text-white" : "bg-[#F0F0F2] text-[#3A3D42]"}`}>{i + 1}</span>
@@ -50,8 +50,8 @@ export function TiebreakForm({ initial }: { initial: string[] }) {
         ))}
       </ol>
       <div className="flex flex-wrap items-center gap-3">
-        <button type="button" onClick={save} disabled={!changed || pending} className={ui.primary}>{pending ? "Saving…" : "Save order"}</button>
-        <button type="button" onClick={() => { setOrder(DEFAULT_ORDER); setMsg(null); }} disabled={pending || order.join() === DEFAULT_ORDER.join()} className={`${ui.secondary} disabled:opacity-40`}>Reset to the original order</button>
+        <button type="button" onClick={save} disabled={!changed || pending} className={ui.primary}>{pending ? "Saving…" : "Save Order"}</button>
+        <button type="button" onClick={() => { setOrder(DEFAULT_ORDER); setMsg(null); }} disabled={pending || order.join() === DEFAULT_ORDER.join()} className={`${ui.secondary} disabled:opacity-40`}>Reset to the Original Order</button>
         {msg && <p role={msg.kind === "error" ? "alert" : "status"} className={`text-sm font-semibold ${msg.kind === "error" ? "text-[#C8173F]" : "text-[#1F7A3D]"}`}>{msg.text}</p>}
       </div>
     </div>

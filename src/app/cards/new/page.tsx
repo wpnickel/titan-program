@@ -31,11 +31,11 @@ export default async function NewCardPage({ searchParams }: { searchParams: Prom
           />
         ) : (
           <section className={`${ui.card} p-6`}>
-            <h1 className="text-2xl font-extrabold">Tally cards</h1>
+            <h1 className="text-2xl font-extrabold">Tally Cards</h1>
             <p className="mt-3 text-sm text-[#5B5F66]">
               {lists.reps.length === 0 ? "Your account is not set up to enter tally cards." : "No month is open for entry right now."} Ask your administrator if this looks wrong.
             </p>
-            <Link href="/cards" className={`${ui.secondary} mt-4`}>Back to tally cards</Link>
+            <Link href="/cards" className={`${ui.secondary} mt-4`}>Back to Tally Cards</Link>
           </section>
         )}
       </main>

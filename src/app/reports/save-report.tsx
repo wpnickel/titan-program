@@ -11,7 +11,7 @@ export function SaveReport() {
   const query = (() => { const p = new URLSearchParams(params.toString()); p.delete("page"); return p.toString(); })();
   return (
     <details className="relative">
-      <summary className={`${ui.secondary} !h-[42px] list-none !text-sm [&::-webkit-details-marker]:hidden`}>Save report</summary>
+      <summary className={`${ui.secondary} !h-[42px] list-none !text-sm [&::-webkit-details-marker]:hidden`}>Save Report</summary>
       <div className="absolute right-0 z-20 mt-2 w-[300px] rounded-[14px] border border-[#E6E7EA] bg-white p-4 shadow-[0_12px_30px_rgba(17,18,20,0.14)]">
         <ActionForm action={saveReport} className="flex flex-col gap-3">
           <input type="hidden" name="query" value={query} />

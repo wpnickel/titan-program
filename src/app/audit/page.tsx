@@ -111,7 +111,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                         : `locked ${month.finalized_at ? dayOf(month.finalized_at) : ""}`}
                     </span>
                   </div>
-                  <div className="flex h-2 overflow-hidden rounded-full bg-[#E6E7EA]" role="progressbar" aria-label="Cards audited" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+                  <div className="flex h-2 overflow-hidden rounded-full bg-[#E6E7EA]" role="progressbar" aria-label="Cards Audited" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
                     <div className="bg-[#111214]" style={{ width: `${pct}%` }} />
                     <div className="bg-[#C8173F]" style={{ width: `${holdPct}%` }} />
                   </div>
@@ -127,8 +127,8 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
               </summary>
               <div className={`${ui.card} absolute right-0 top-[calc(100%+8px)] z-30 flex w-[min(440px,90vw)] flex-col gap-3 p-4 shadow-lg`}>
                 <div className="flex items-center justify-between gap-3">
-                  <h2 className="text-[15px] font-extrabold">Late sales ({lateCount})</h2>
-                  <form action={markAlertsRead}><button className={ui.secondary}>Mark all as read</button></form>
+                  <h2 className="text-[15px] font-extrabold">Late Sales ({lateCount})</h2>
+                  <form action={markAlertsRead}><button className={ui.secondary}>Mark All as Read</button></form>
                 </div>
                 <ul className="flex max-h-[300px] flex-col gap-2 overflow-y-auto">
                   {alertRows!.map((a) => (
@@ -151,7 +151,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
               {month.status === "finalized" && (
                 <>
                   <MonthControls month={month.month_start} name={monthName(month.month_start)} kind="reopen" unreviewed={0} />
-                  <a href={`/audit/leaders/${month.month_start}`} className="inline-flex h-10 items-center rounded-[10px] border border-[#111214] bg-white px-4 text-[13px] font-bold !text-[#111214] hover:bg-[#F5F5F6]">Export leaders</a>
+                  <a href={`/audit/leaders/${month.month_start}`} className="inline-flex h-10 items-center rounded-[10px] border border-[#111214] bg-white px-4 text-[13px] font-bold !text-[#111214] hover:bg-[#F5F5F6]">Export Leaders</a>
                 </>
               )}
             </div>
@@ -178,11 +178,11 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
                       <div className="flex flex-col gap-3">
                         <div className="grid grid-cols-2 gap-2">
                           <div className="rounded-xl bg-[#111214] px-3.5 py-3 text-white">
-                            <div className="text-xs font-semibold text-[#C9CBD0]">Points on this card</div>
+                            <div className="text-xs font-semibold text-[#C9CBD0]">Points on This Card</div>
                             <div className="text-2xl font-extrabold tabular-nums">{detail.card.points}</div>
                           </div>
                           <div className="rounded-xl bg-[#F5F5F6] px-3.5 py-3">
-                            <div className="text-xs font-semibold text-[#5B5F66]">Counts as a new logo</div>
+                            <div className="text-xs font-semibold text-[#5B5F66]">Counts as a New Logo</div>
                             <div className="text-2xl font-extrabold">{detail.card.is_new_logo ? "Yes" : "No"}</div>
                           </div>
                         </div>

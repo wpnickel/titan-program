@@ -9,8 +9,8 @@ export const PRESET_LABELS: Record<Preset, string> = {
   salesperson_enters: "Salesperson (enters own cards)",
   team_admin: "Team Admin (entry-only)",
   manager_owner: "Manager / Owner",
-  super_admin: "Super admin",
-  warranty_council: "Warranty council",
+  super_admin: "Super Admin",
+  warranty_council: "Warranty Council",
 };
 
 export const PRESET_NOTES: Record<Preset, string> = {
@@ -34,12 +34,12 @@ export type ToggleKey = (typeof TOGGLE_KEYS)[number];
 export type Toggles = Record<ToggleKey, boolean>;
 
 export const TOGGLE_INFO: { key: ToggleKey; label: string; note: string }[] = [
-  { key: "can_enter_own", label: "Enter own cards", note: "Can add and edit their own tally cards in open months." },
-  { key: "can_enter_for_dealership", label: "Enter for dealership", note: "Can enter tally cards for any rep at their dealership." },
-  { key: "participates_in_rankings", label: "Participates in rankings", note: "Appears on the leaderboards. Needs a linked rep." },
-  { key: "can_report", label: "Reports and export", note: "Can use Reports and download CSV or Excel files." },
-  { key: "can_ai_search", label: "AI search", note: "Can ask questions about sales data in plain language." },
-  { key: "can_ai_export", label: "AI export", note: "Can export what AI search returns. Needs AI search." },
+  { key: "can_enter_own", label: "Enter Own Cards", note: "Can add and edit their own tally cards in open months." },
+  { key: "can_enter_for_dealership", label: "Enter for Dealership", note: "Can enter tally cards for any rep at their dealership." },
+  { key: "participates_in_rankings", label: "Participates in Rankings", note: "Appears on the leaderboards. Needs a linked rep." },
+  { key: "can_report", label: "Reports and Export", note: "Can use Reports and download CSV or Excel files." },
+  { key: "can_ai_search", label: "AI Search", note: "Can ask questions about sales data in plain language." },
+  { key: "can_ai_export", label: "AI Export", note: "Can export what AI search returns. Needs AI search." },
 ];
 
 const off: Toggles = {

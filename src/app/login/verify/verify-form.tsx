@@ -25,7 +25,7 @@ export function VerifyForm() {
         </button>
       </form>
       <form action={resend} className="text-sm">
-        <button disabled={resending} className="font-semibold text-[#C8173F] underline">Send a new code</button>
+        <button disabled={resending} className="font-semibold text-[#C8173F] underline">Send a New Code</button>
         {resent.notice && <span className="ml-2 text-[#5B5F66]">{resent.notice}</span>}
         {resent.error && <span role="alert" className="ml-2 text-[#C8173F]">{resent.error}</span>}
       </form>

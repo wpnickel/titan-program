@@ -71,7 +71,7 @@ export default async function Home() {
           </div>
           {canEnter && <Link href="/cards/new" className="inline-flex items-center gap-2 rounded-[14px] bg-[#C8173F] px-[22px] py-3.5 text-[15px] font-bold !text-white hover:bg-[#9E1031]">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" aria-hidden><path d="M12 5v14M5 12h14" /></svg>
-            New tally card
+            New Tally Card
           </Link>}
         </div>
 
@@ -79,7 +79,7 @@ export default async function Home() {
           <>
             <div className="flex flex-wrap items-baseline gap-3.5">
               <h1 className="text-[30px] font-extrabold tracking-tight">{monthLabel(finalized, false)} leaderboards</h1>
-              <Pill tone="outline">Audit finalized</Pill>
+              <Pill tone="outline">Audit Finalized</Pill>
             </div>
             <section className="grid grid-cols-1 gap-5 md:grid-cols-2 min-[1700px]:grid-cols-4">
               {CATEGORIES.map((c) => <CategoryCard key={c.key} cat={c} rows={monthly} month={finalized} mine={mine} />)}
@@ -98,8 +98,8 @@ export default async function Home() {
             {showSecuritas && (
               <>
                 <div className="mt-2 flex flex-wrap items-baseline gap-3.5">
-                  <h2 className="text-[26px] font-extrabold tracking-tight">Securitas leaderboards</h2>
-                  <Pill tone="dark">Securitas only</Pill>
+                  <h2 className="text-[26px] font-extrabold tracking-tight">Securitas Leaderboards</h2>
+                  <Pill tone="dark">Securitas Only</Pill>
                   <span className="text-[13px] text-[#5B5F66]">{monthLabel(finalized, false)}, ranked among Securitas salespeople</span>
                 </div>
                 <section className="grid grid-cols-1 gap-5 md:grid-cols-2 min-[1700px]:grid-cols-4">

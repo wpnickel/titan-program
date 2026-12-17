@@ -67,7 +67,7 @@ export default async function WarrantiesPage({ searchParams }: { searchParams: P
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <h2 className="text-xl font-extrabold">{monthTitle(month.month_start)}</h2>
-                  {waiting === 0 ? <Pill tone="green">All approved</Pill> : <Pill tone="amber">{waiting} waiting</Pill>}
+                  {waiting === 0 ? <Pill tone="green">All Approved</Pill> : <Pill tone="amber">{waiting} waiting</Pill>}
                 </div>
                 <div role="group" aria-label="Show" className="flex gap-1 rounded-xl bg-[#F0F0F2] p-1">
                   {([["all", "All"], ["waiting", "Not approved"], ["approved", "Approved"]] as const).map(([k, label]) => (

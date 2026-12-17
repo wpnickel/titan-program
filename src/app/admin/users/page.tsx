@@ -67,13 +67,13 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
       </details>
 
       <form method="get" className={`${ui.card} flex flex-wrap items-center gap-3 p-4`}>
-        <input name="q" defaultValue={q} placeholder="Search by name or email" aria-label="Search users" className={`${ui.input} min-w-56 flex-1`} />
-        <select name="dealership" defaultValue={dealership} aria-label="Dealership filter" className={`${ui.input} w-auto min-w-56`}>
-          <option value="">All dealerships</option>
+        <input name="q" defaultValue={q} placeholder="Search by name or email" aria-label="Search Users" className={`${ui.input} min-w-56 flex-1`} />
+        <select name="dealership" defaultValue={dealership} aria-label="Dealership Filter" className={`${ui.input} w-auto min-w-56`}>
+          <option value="">All Dealerships</option>
           {dealerships.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
         </select>
         <label className="flex items-center gap-2 text-sm font-medium">
-          <input type="checkbox" name="inactive" value="1" defaultChecked={inactive === "1"} className="size-4 accent-[#111214]" /> Show inactive
+          <input type="checkbox" name="inactive" value="1" defaultChecked={inactive === "1"} className="size-4 accent-[#111214]" /> Show Inactive
         </label>
         <button className={ui.secondary}>Apply</button>
         <Link href="/admin/users" className="text-sm font-semibold text-[#C8173F]">Clear</Link>
@@ -94,7 +94,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                   <span className="flex flex-wrap gap-1.5">
                     <Pill>{PRESET_LABELS[u.preset as Preset]}</Pill>
                     {u.title && <Pill tone="outline">{u.title}</Pill>}
-                    {u.status === "Not invited" && <Pill tone="crimson">Not invited</Pill>}
+                    {u.status === "Not invited" && <Pill tone="crimson">Not Invited</Pill>}
                     {u.status === "Invited" && <Pill tone="outline">Invited</Pill>}
                     {u.status === "Active" && <Pill tone="green">Active</Pill>}
                     {!u.active && <Pill tone="outline">Disabled</Pill>}
@@ -124,18 +124,18 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                 <Avatar text={`${r.first_name} ${r.last_name}`} />
                 <span className="min-w-0 flex-1 basis-52">
                   <span className={`block text-[15px] font-bold ${r.active ? "" : "text-[#8E929A]"}`}>{r.first_name} {r.last_name}</span>
-                  <span className="block truncate text-[13px] text-[#5B5F66]">{nameById.get(r.dealership_id) ?? "Inactive dealership"}</span>
+                  <span className="block truncate text-[13px] text-[#5B5F66]">{nameById.get(r.dealership_id) ?? "Inactive Dealership"}</span>
                 </span>
                 <span className="flex flex-wrap gap-1.5">
                   <Pill>Salesperson</Pill>
-                  <Pill tone="crimson">Needs an email</Pill>
+                  <Pill tone="crimson">Needs an Email</Pill>
                   {!r.active && <Pill tone="outline">Inactive</Pill>}
                 </span>
                 <Chevron />
               </summary>
               <div className="flex flex-col gap-5 border-t border-[#EEEFF1] p-5">
                 <div>
-                  <h3 className="mb-3 text-[15px] font-extrabold">Add an email for {r.first_name}</h3>
+                  <h3 className="mb-3 text-[15px] font-extrabold">Add an Email for {r.first_name}</h3>
                   <UserForm
                     dealerships={dealerships}
                     reps={reps}
@@ -143,12 +143,12 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                   />
                 </div>
                 <div className="border-t border-[#EEEFF1] pt-4">
-                  <h3 className="mb-3 text-[15px] font-extrabold">Edit this person</h3>
+                  <h3 className="mb-3 text-[15px] font-extrabold">Edit This Person</h3>
                   <ActionForm action={saveRep} className="flex flex-col gap-4">
                     <input type="hidden" name="id" value={r.id} />
                     <div className="grid gap-3 sm:grid-cols-3">
-                      <Field label="First name"><input name="first_name" defaultValue={r.first_name} required className={ui.input} /></Field>
-                      <Field label="Last name"><input name="last_name" defaultValue={r.last_name} required className={ui.input} /></Field>
+                      <Field label="First Name"><input name="first_name" defaultValue={r.first_name} required className={ui.input} /></Field>
+                      <Field label="Last Name"><input name="last_name" defaultValue={r.last_name} required className={ui.input} /></Field>
                       <Field label="Dealership">
                         <select name="dealership_id" defaultValue={r.dealership_id} className={ui.input}>
                           {dealerships.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
@@ -156,7 +156,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                       </Field>
                     </div>
                     <Switch name="active" label="Active" note="Inactive people keep their history but no longer appear in new entries." defaultChecked={r.active} />
-                    <div><button className={ui.dark}>Save changes</button></div>
+                    <div><button className={ui.dark}>Save Changes</button></div>
                   </ActionForm>
                 </div>
               </div>

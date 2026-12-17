@@ -121,7 +121,7 @@ export function ImportCards() {
   return (
     <section className={`${ui.card} flex flex-col gap-5 p-6`}>
       <div>
-        <h2 className="text-lg font-extrabold">Tally card history</h2>
+        <h2 className="text-lg font-extrabold">Tally Card History</h2>
         <p className="mt-1 text-sm text-[#5B5F66]">
           Upload the exports from the old system, one or several files at once. Import the people and dealerships first. You see everything before it is saved.
           Cards already imported are skipped, so a fuller export later only adds what is missing. Years before the cut-off keep the points the old system recorded; later years are scored with the current rules.
@@ -129,7 +129,7 @@ export function ImportCards() {
       </div>
 
       <label className="flex flex-col">
-        <span className={ui.label}>Excel exports (.xlsx)</span>
+        <span className={ui.label}>Excel Exports (.xlsx)</span>
         <input type="file" accept=".xlsx" multiple disabled={pending} onChange={(e) => { if (e.target.files?.length) void read(e.target.files); }} className={`${ui.input} h-auto py-2`} />
       </label>
       {busy && <p className="text-sm text-[#5B5F66]">{busy}</p>}
@@ -145,7 +145,7 @@ export function ImportCards() {
 
           <div className="overflow-x-auto rounded-xl border border-[#E6E7EA]">
             <table className="w-full text-left text-sm">
-              <thead className="text-xs text-[#5B5F66]"><tr><th className="px-4 py-2">Year</th><th className="px-3 py-2">Cards</th><th className="px-3 py-2">To import</th><th className="px-3 py-2">New logos</th><th className="px-3 py-2">Points</th></tr></thead>
+              <thead className="text-xs text-[#5B5F66]"><tr><th className="px-4 py-2">Year</th><th className="px-3 py-2">Cards</th><th className="px-3 py-2">To Import</th><th className="px-3 py-2">New Logos</th><th className="px-3 py-2">Points</th></tr></thead>
               <tbody>
                 {years.map((y) => {
                   const inYear = plan.cards.filter((c) => c.entry_month.startsWith(y));
@@ -155,7 +155,7 @@ export function ImportCards() {
                       <td className="px-3 py-2 tabular-nums">{inYear.length.toLocaleString()}</td>
                       <td className="px-3 py-2 tabular-nums">{ready.filter((c) => c.entry_month.startsWith(y)).length.toLocaleString()}</td>
                       <td className="px-3 py-2 tabular-nums">{inYear.filter((c) => c.customer_type === "new_logo").length.toLocaleString()}</td>
-                      <td className="px-3 py-2">{Number(y) >= recalcFrom ? "Scored with the current rules" : "Kept as the old system recorded"}</td>
+                      <td className="px-3 py-2">{Number(y) >= recalcFrom ? "Scored with the Current Rules" : "Kept as the old system recorded"}</td>
                     </tr>
                   );
                 })}
@@ -199,7 +199,7 @@ export function ImportCards() {
 
           {(plan.issues.length > 0 || plan.repaired > 0 || plan.residential > 0) && (
             <div className="rounded-xl border border-[#F0DDB0] bg-[#FFF8E5] p-4 text-sm">
-              <p className="font-extrabold text-[#7A5A00]">Worth knowing</p>
+              <p className="font-extrabold text-[#7A5A00]">Worth Knowing</p>
               <ul className="mt-1 flex flex-col gap-1">
                 {plan.issues.map((i, k) => <li key={k}>{i.text}{i.count ? `: ${i.count}` : ""}</li>)}
                 {plan.repaired > 0 && <li>{plan.repaired} pieces of comments that the export had split onto separate rows were put back on their cards.</li>}
@@ -219,7 +219,7 @@ export function ImportCards() {
 
       {result && (
         <div role="status" className="flex flex-col gap-3 border-t border-[#EEEFF1] pt-5">
-          <p className="text-[15px] font-extrabold text-[#1F7A3D]">Cards imported</p>
+          <p className="text-[15px] font-extrabold text-[#1F7A3D]">Cards Imported</p>
           <div className="flex flex-wrap gap-2">
             <Pill tone="green">Imported: {result.inserted.toLocaleString()}</Pill>
             {result.skipped > 0 && <Pill tone="light">Already there: {result.skipped}</Pill>}
@@ -233,7 +233,7 @@ export function ImportCards() {
       {lock && lock.months.length > 0 && (
         <div className="flex flex-col gap-3 border-t border-[#EEEFF1] pt-5">
           <div>
-            <h3 className="text-[15px] font-extrabold">Lock the months</h3>
+            <h3 className="text-[15px] font-extrabold">Lock the Months</h3>
             <p className="mt-1 text-sm text-[#5B5F66]">
               Do this once every year’s file is in. Months scored with the current rules stay open until you lock them. Locking saves their rankings, so the leaderboards and Supreme Titan show them.
               Leave the newest months open to audit them in the new app.
@@ -241,13 +241,13 @@ export function ImportCards() {
           </div>
           <div className="flex flex-wrap items-end gap-3">
             <label className="min-w-[220px]">
-              <span className={ui.label}>Lock through</span>
+              <span className={ui.label}>Lock Through</span>
               <select className={ui.input} value={lock.through} onChange={(e) => setLock({ ...lock, through: e.target.value })}>
-                <option value="">Choose a month…</option>
+                <option value="">Choose a Month…</option>
                 {lock.months.map((m) => <option key={m.month} value={m.month}>{monthName(m.month)} ({m.cards.toLocaleString()} cards)</option>)}
               </select>
             </label>
-            <button className={ui.dark} disabled={pending || !lock.through} onClick={lockMonths}>Lock these months</button>
+            <button className={ui.dark} disabled={pending || !lock.through} onClick={lockMonths}>Lock These Months</button>
           </div>
           {lock.done && <p role="status" className="text-sm font-semibold text-[#1F7A3D]">{lock.done}</p>}
           {lock.error && <p role="alert" className="text-sm font-semibold text-[#C8173F]">{lock.error}</p>}

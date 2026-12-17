@@ -29,8 +29,8 @@ export function FollowUpEmail({ dealership, recipients, subject, draft }: {
         aria-label={`Email text for ${dealership}`}
         className="mt-2 w-full rounded-[10px] border border-[#CFD1D6] bg-white px-3 py-2.5 text-sm leading-relaxed text-[#111214] outline-none focus:border-[#C8173F] focus:ring-4 focus:ring-[#C8173F]/10" />
       <div className="mt-2 flex flex-wrap gap-2">
-        <button type="button" onClick={copy} className={ui.secondary}>{copied ? "Copied" : "Copy email text"}</button>
-        <a href={mailto} className={`${ui.secondary} !text-[#111214]`}>Open in my email app</a>
+        <button type="button" onClick={copy} className={ui.secondary}>{copied ? "Copied" : "Copy Email Text"}</button>
+        <a href={mailto} className={`${ui.secondary} !text-[#111214]`}>Open in My Email App</a>
       </div>
     </div>
   );

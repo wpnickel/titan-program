@@ -22,12 +22,12 @@ export default async function DealershipsPage() {
         </summary>
         <div className={`${ui.card} p-5`}>
             <ActionForm action={addDealership} className="flex flex-col gap-4">
-              <Field label="Dealership name"><input name="name" required placeholder="Sonitrol of …" className={ui.input} /></Field>
+              <Field label="Dealership Name"><input name="name" required placeholder="Sonitrol of …" className={ui.input} /></Field>
               <div>
                 <Switch name="is_securitas" label="Securitas" note="Eligible for the Securitas spot on the Cronus Trip." />
-                <Switch name="salespeople_enter_own_cards" label="Salespeople enter their own cards" note="Lets every rep here enter their own tally cards." />
+                <Switch name="salespeople_enter_own_cards" label="Salespeople Enter Their Own Cards" note="Lets every rep here enter their own tally cards." />
               </div>
-              <button className={ui.primary}>Add dealership</button>
+              <button className={ui.primary}>Add Dealership</button>
             </ActionForm>
         </div>
       </details>
@@ -43,7 +43,7 @@ export default async function DealershipsPage() {
                 </span>
                 <span className="flex flex-wrap gap-1.5">
                   {d.is_securitas && <Pill tone="dark">Securitas</Pill>}
-                  {d.salespeople_enter_own_cards && <Pill>Reps enter own cards</Pill>}
+                  {d.salespeople_enter_own_cards && <Pill>Reps Enter Own Cards</Pill>}
                   {!d.active && <Pill tone="outline">Inactive</Pill>}
                 </span>
                 <Chevron />
@@ -51,13 +51,13 @@ export default async function DealershipsPage() {
               <div className="border-t border-[#EEEFF1] p-5">
                 <ActionForm action={saveDealership} className="flex flex-col gap-4">
                   <input type="hidden" name="id" value={d.id} />
-                  <Field label="Dealership name"><input name="name" defaultValue={d.name} required className={ui.input} /></Field>
+                  <Field label="Dealership Name"><input name="name" defaultValue={d.name} required className={ui.input} /></Field>
                   <div>
                     <Switch name="is_securitas" label="Securitas" note="Eligible for the Securitas spot on the Cronus Trip." defaultChecked={d.is_securitas} />
-                    <Switch name="salespeople_enter_own_cards" label="Salespeople enter their own cards" note="Lets every rep here enter their own tally cards." defaultChecked={d.salespeople_enter_own_cards} />
+                    <Switch name="salespeople_enter_own_cards" label="Salespeople Enter Their Own Cards" note="Lets every rep here enter their own tally cards." defaultChecked={d.salespeople_enter_own_cards} />
                     <Switch name="active" label="Active" note="Inactive dealerships keep their history but cannot be used for new entries." defaultChecked={d.active} />
                   </div>
-                  <div><button className={ui.dark}>Save changes</button></div>
+                  <div><button className={ui.dark}>Save Changes</button></div>
                 </ActionForm>
               </div>
             </details>

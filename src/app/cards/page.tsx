@@ -54,8 +54,8 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
     <AppShell profile={profile}>
       <main className="mx-auto flex max-w-[1296px] flex-col gap-6 px-4 py-8 sm:px-8">
         <div className="flex flex-wrap items-center gap-3.5">
-          <h1 className="text-[30px] font-extrabold tracking-tight">Tally cards</h1>
-          {month && <Pill>{month.status === "open" ? "Open" : month.status === "in_audit" ? "In audit" : "Finalized"}</Pill>}
+          <h1 className="text-[30px] font-extrabold tracking-tight">Tally Cards</h1>
+          {month && <Pill>{month.status === "open" ? "Open" : month.status === "in_audit" ? "In Audit" : "Finalized"}</Pill>}
           <div className="flex-1" />
           {canEnter && <Link href="/cards/new" className={ui.primary}>+ New tally card</Link>}
         </div>
@@ -84,7 +84,7 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
 
         <section className={`${ui.card} overflow-hidden`}>
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EEEFF1] px-6 py-5">
-            <h2 className="text-xl font-extrabold">{month ? monthName(month.month_start) : "Tally cards"}</h2>
+            <h2 className="text-xl font-extrabold">{month ? monthName(month.month_start) : "Tally Cards"}</h2>
             <div className="flex flex-wrap gap-2.5">
               {[["Cards", rows.length], ["Points", totalPoints], ["New logos", rows.filter((r) => r.is_new_logo).length]].map(([label, n]) => (
                 <div key={label} className="min-w-[96px] rounded-xl bg-[#F5F5F6] px-4 py-2">
@@ -127,16 +127,16 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
                           </span>
                         </td>
                         <td className="px-3 py-3">
-                          {r.points > 0 ? <Pill tone="green">{r.points} {r.points === 1 ? "pt" : "pts"}</Pill> : <Pill tone="light">No points</Pill>}
+                          {r.points > 0 ? <Pill tone="green">{r.points} {r.points === 1 ? "pt" : "pts"}</Pill> : <Pill tone="light">No Points</Pill>}
                         </td>
                         <td className="px-3 py-3 text-right tabular-nums">{money(Number(r.tcv))}</td>
                         <td className="px-5 py-3">
                           <span className="flex flex-wrap gap-1.5">
                             {!r.submitted && <Pill tone="outline">Draft</Pill>}
-                            {r.is_late_entry && <Pill tone="crimson">Late entry</Pill>}
-                            {r.term_months < 12 && <Pill tone="amber">Under 12 months</Pill>}
-                            {similar.has(r.id) && <Pill tone="amber">Similar name</Pill>}
-                            {r.customer_type === "new_logo" && !r.addendum && !r.is_new_logo && r.term_months >= 12 && <Pill tone="amber">Not counted as new logo</Pill>}
+                            {r.is_late_entry && <Pill tone="crimson">Late Entry</Pill>}
+                            {r.term_months < 12 && <Pill tone="amber">Under 12 Months</Pill>}
+                            {similar.has(r.id) && <Pill tone="amber">Similar Name</Pill>}
+                            {r.customer_type === "new_logo" && !r.addendum && !r.is_new_logo && r.term_months >= 12 && <Pill tone="amber">Not Counted as New Logo</Pill>}
                             {needsUpload(r.customer_type as CustomerType, Number(r.tcv)) && r.tally_card_files.length === 0 && <Pill tone="amber">Needs PDF</Pill>}
                           </span>
                         </td>

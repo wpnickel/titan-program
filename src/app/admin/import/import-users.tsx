@@ -57,7 +57,7 @@ export function ImportUsers() {
   return (
     <section className={`${ui.card} flex flex-col gap-5 p-6`}>
       <div>
-        <h2 className="text-lg font-extrabold">People and dealerships</h2>
+        <h2 className="text-lg font-extrabold">People and Dealerships</h2>
         <p className="mt-1 text-sm text-[#5B5F66]">
           Upload the Users and Dealerships workbook. You see exactly what would happen first, and nothing is saved until you press Import.
           You can upload an updated workbook later: people and dealerships already imported are matched by their old ID and skipped, so nothing is duplicated.
@@ -67,10 +67,10 @@ export function ImportUsers() {
 
       <form action={upload} className="flex flex-wrap items-end gap-3">
         <label className="min-w-[260px] flex-1">
-          <span className={ui.label}>Excel file (.xlsx)</span>
+          <span className={ui.label}>Excel File (.xlsx)</span>
           <input type="file" name="file" accept=".xlsx" required className={`${ui.input} h-auto py-2`} />
         </label>
-        <button className={ui.dark} disabled={pending}>{pending && !progress ? "Reading…" : "Check the file"}</button>
+        <button className={ui.dark} disabled={pending}>{pending && !progress ? "Reading…" : "Check the File"}</button>
       </form>
 
       {error && <p role="alert" className="text-sm font-semibold text-[#C8173F]">{error}</p>}
@@ -111,17 +111,17 @@ export function ImportUsers() {
           )}
 
           <details className="rounded-xl border border-[#E6E7EA]">
-            <summary className="cursor-pointer px-4 py-3 text-sm font-bold">See everyone ({preview.people.length})</summary>
+            <summary className="cursor-pointer px-4 py-3 text-sm font-bold">See Everyone ({preview.people.length})</summary>
             <div className="max-h-[360px] overflow-auto border-t border-[#EEEFF1]">
               <table className="w-full text-left text-sm">
-                <thead className="sticky top-0 bg-white text-xs text-[#5B5F66]"><tr><th className="px-4 py-2">Name</th><th className="px-3 py-2">Dealership</th><th className="px-3 py-2">Role</th><th className="px-3 py-2">What happens</th></tr></thead>
+                <thead className="sticky top-0 bg-white text-xs text-[#5B5F66]"><tr><th className="px-4 py-2">Name</th><th className="px-3 py-2">Dealership</th><th className="px-3 py-2">Role</th><th className="px-3 py-2">What Happens</th></tr></thead>
                 <tbody>
                   {preview.people.map((p) => (
                     <tr key={p.legacyId} className="border-t border-[#F1F2F4]">
                       <td className="px-4 py-2 font-semibold">{p.first} {p.last}<span className="block text-xs font-normal text-[#5B5F66]">{p.email}</span></td>
                       <td className="px-3 py-2">{p.dealership}</td>
                       <td className="px-3 py-2">{p.role}</td>
-                      <td className="px-3 py-2">{p.action === "exists" ? "Already there" : wantsLogin(p, includeFormer) ? (p.loginActive ? "Create login" : "Create login (switched off)") : "History only"}</td>
+                      <td className="px-3 py-2">{p.action === "exists" ? "Already There" : wantsLogin(p, includeFormer) ? (p.loginActive ? "Create Login" : "Create Login (Switched Off)") : "History Only"}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -141,7 +141,7 @@ export function ImportUsers() {
 
       {result && (
         <div role="status" className="flex flex-col gap-3 border-t border-[#EEEFF1] pt-5">
-          <p className="text-[15px] font-extrabold text-[#1F7A3D]">Import finished</p>
+          <p className="text-[15px] font-extrabold text-[#1F7A3D]">Import Finished</p>
           <div className="flex flex-wrap gap-2">
             <Pill tone="green">Dealerships added: {result.dealerships.created}</Pill>
             <Pill tone="green">Logins created: {result.people.filter((r) => r.outcome === "created").length}</Pill>

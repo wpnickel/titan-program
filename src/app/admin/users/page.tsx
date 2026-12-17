@@ -15,8 +15,8 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
   const supabase = await createClient();
 
   const [{ data: dealershipRows }, { data: repRows }, { data: profileRows }, { data: assignRows }, { data: statusRows }] = await Promise.all([
-    supabase.from("dealerships").select("id, name, active").order("name"),
-    supabase.from("reps").select("id, first_name, last_name, dealership_id, active").order("last_name"),
+    supabase.from("dealerships").select("id, name, active, is_securitas").order("name"),
+    supabase.from("reps").select("id, first_name, last_name, dealership_id, active, national_accounts").order("last_name"),
     supabase.from("profiles").select("*").order("last_name").order("first_name"),
     supabase.from("profile_dealerships").select("profile_id, dealership_id"),
     supabase.from("profile_status").select("profile_id, invited_at, last_login_at"),
@@ -24,6 +24,8 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
   const statusById = new Map((statusRows ?? []).map((r) => [r.profile_id as string, r]));
 
   const dealerships = (dealershipRows ?? []).filter((d) => d.active).map((d) => ({ id: d.id, name: d.name }));
+  const securitasIds = (dealershipRows ?? []).filter((d) => d.is_securitas).map((d) => d.id as string);
+  const naByRep = new Map((repRows ?? []).map((r) => [r.id as string, Boolean(r.national_accounts)]));
   const nameById = new Map((dealershipRows ?? []).map((d) => [d.id, d.name]));
   const takenBy = new Map((profileRows ?? []).filter((p) => p.rep_id).map((p) => [p.rep_id as string, p.id as string]));
   const reps = (repRows ?? []).filter((r) => r.active).map((r) => ({
@@ -62,7 +64,7 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
           <span className={ui.primary}>+ Add person</span>
         </summary>
         <div className={`${ui.card} p-5`}>
-          <UserForm dealerships={dealerships} reps={reps} initial={blank} />
+          <UserForm dealerships={dealerships} securitasIds={securitasIds} reps={reps} initial={blank} />
         </div>
       </details>
 
@@ -104,8 +106,10 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                 <div className="flex flex-col gap-5 border-t border-[#EEEFF1] p-5">
                   <UserForm
                     dealerships={dealerships}
+                    securitasIds={securitasIds}
                     reps={reps}
                     initial={{
+                      national_accounts: u.rep_id ? naByRep.get(u.rep_id) ?? false : false,
                       id: u.id, email: u.email, first_name: u.first_name, last_name: u.last_name, title: u.title,
                       preset: u.preset, scope: u.scope, dealershipIds: u.ids, rep_id: u.rep_id, active: u.active,
                       toggles, isSelf: u.id === me.id,
@@ -138,8 +142,9 @@ export default async function UsersPage({ searchParams }: { searchParams: Promis
                   <h3 className="mb-3 text-[15px] font-extrabold">Add an Email for {r.first_name}</h3>
                   <UserForm
                     dealerships={dealerships}
+                    securitasIds={securitasIds}
                     reps={reps}
-                    initial={{ first_name: r.first_name, last_name: r.last_name, dealershipIds: [r.dealership_id], rep_id: r.id, preset: "salesperson_view", toggles: PRESET_DEFAULTS.salesperson_view }}
+                    initial={{ national_accounts: Boolean(r.national_accounts), first_name: r.first_name, last_name: r.last_name, dealershipIds: [r.dealership_id], rep_id: r.id, preset: "salesperson_view", toggles: PRESET_DEFAULTS.salesperson_view }}
                   />
                 </div>
                 <div className="border-t border-[#EEEFF1] pt-4">

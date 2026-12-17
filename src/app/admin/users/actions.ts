@@ -79,6 +79,8 @@ export async function saveUser(_prev: ActionState, formData: FormData): Promise<
   // Salespeople need a rep (the competing record). Use the chosen existing rep, or create one from their name.
   let repId: string | null = needsRep(preset) ? str(formData, "rep_id") || null : null;
   const createRep = needsRep(preset) && !repId;
+  // Only meaningful for Securitas salespeople (the database refuses it anywhere else).
+  const nationalAccounts = needsRep(preset) && formData.get("national_accounts") === "on";
 
   const row = {
     first_name: firstName,
@@ -98,16 +100,18 @@ export async function saveUser(_prev: ActionState, formData: FormData): Promise<
   if (createRep) {
     const { data: rep, error: rErr } = await supabase
       .from("reps")
-      .insert({ first_name: firstName, last_name: lastName, dealership_id: homeDealership })
+      .insert({ first_name: firstName, last_name: lastName, dealership_id: homeDealership, national_accounts: nationalAccounts })
       .select("id")
       .single();
+    if (rErr?.message.includes("National Accounts")) return { error: "National Accounts is only for Securitas salespeople." };
     if (rErr || !rep) return { error: "Could not create the rep record. Please try again." };
     newRepId = rep.id;
     repId = rep.id;
     row.rep_id = rep.id;
   } else if (repId && homeDealership) {
     // Keep the rep in step with their login: same name, dealership and active state.
-    await supabase.from("reps").update({ first_name: firstName, last_name: lastName, dealership_id: homeDealership, active: isNew ? true : active }).eq("id", repId);
+    const { error: repErr } = await supabase.from("reps").update({ first_name: firstName, last_name: lastName, dealership_id: homeDealership, active: isNew ? true : active, national_accounts: nationalAccounts }).eq("id", repId);
+    if (repErr?.message.includes("National Accounts")) return { error: "National Accounts is only for Securitas salespeople." };
   }
   const undoRep = async () => {
     if (newRepId) await supabase.from("reps").delete().eq("id", newRepId);

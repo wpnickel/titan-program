@@ -8,14 +8,25 @@ import { TYPE_LABELS, money, needsUpload, type CustomerType } from "@/lib/cards"
 
 export const instant = false;
 
+/** Tags a card can be found by. Each one is a filter the database can apply, and several can be combined. */
+const TAGS = [
+  { key: "new_logo", label: "New Logo" },
+  { key: "existing", label: "Existing" },
+  { key: "residential", label: "Residential" },
+  { key: "addendum", label: "Addendum" },
+  { key: "late", label: "Late Entry" },
+  { key: "under12", label: "Under 12 Months" },
+  { key: "draft", label: "Draft" },
+] as const;
+
 const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const monthName = (iso: string) =>
   new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" });
 
-export default async function CardsPage({ searchParams }: { searchParams: Promise<{ month?: string; year?: string; q?: string; page?: string }> }) {
+export default async function CardsPage({ searchParams }: { searchParams: Promise<{ month?: string; year?: string; q?: string; page?: string; tag?: string | string[] }> }) {
   const profile = await requireUser();
-  const { month: wanted, year: wantedYear, q: rawQ, page: rawPage } = await searchParams;
+  const { month: wanted, year: wantedYear, q: rawQ, page: rawPage, tag: rawTag } = await searchParams;
   const isAdmin = profile.preset === "super_admin";
   const supabase = await createClient();
 
@@ -35,6 +46,7 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
   const fullYear = isAdmin && wanted === "all" && months.length > 0;
   const month = fullYear ? undefined : months.find((m) => m.month_start === wanted) ?? months[0];
   const q = (rawQ ?? "").replace(/[%,()*\\]/g, " ").trim().slice(0, 80);
+  const tags = TAGS.filter((t) => (Array.isArray(rawTag) ? rawTag : rawTag ? [rawTag] : []).includes(t.key)).map((t) => t.key);
   const pageNo = Math.max(1, Math.floor(Number(rawPage)) || 1);
   const byMonth = new Map(months.map((m) => [Number(m.month_start.slice(5, 7)), m]));
 
@@ -54,6 +66,13 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
   const scoped = (query: any) => {
     let x = query.is("deleted_at", null);
     x = fullYear ? x.gte("entry_month", `${year}-01-01`).lte("entry_month", `${year}-12-31`) : x.eq("entry_month", month?.month_start ?? "1900-01-01");
+    if (tags.includes("new_logo")) x = x.eq("customer_type", "new_logo");
+    if (tags.includes("existing")) x = x.eq("customer_type", "existing");
+    if (tags.includes("residential")) x = x.eq("customer_type", "residential");
+    if (tags.includes("addendum")) x = x.eq("addendum", true);
+    if (tags.includes("late")) x = x.eq("is_late_entry", true);
+    if (tags.includes("under12")) x = x.lt("term_months", 12);
+    if (tags.includes("draft")) x = x.eq("submitted", false);
     return searchOr ? x.or(searchOr) : x;
   };
   const PAGE_SIZE = 100;
@@ -83,7 +102,8 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
   const href = (over: Record<string, string | undefined>) => {
     const p = new URLSearchParams();
     const all = { month: fullYear ? "all" : month?.month_start, year: isAdmin && year !== defaultYear ? String(year) : undefined, q: q || undefined, ...over };
-    for (const [k, v] of Object.entries(all)) if (v) p.set(k, v);
+    for (const [k, v] of Object.entries(all)) if (v && k !== "tags") p.set(k, v);
+    for (const t of "tags" in over ? (over.tags ? over.tags.split(",") : []) : tags) p.append("tag", t);
     const qs = p.toString();
     return `/cards${qs ? `?${qs}` : ""}`;
   };
@@ -142,13 +162,29 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
           </label>
           <button className={ui.dark}>Search</button>
           {q && <Link href={href({ q: undefined, page: undefined })} className="text-sm font-semibold !text-[#C8173F] hover:underline">Clear Search</Link>}
+          {tags.map((t) => <input key={t} type="hidden" name="tag" value={t} />)}
         </form>
+
+        <div role="group" aria-label="Tags" className="-mt-2 flex flex-wrap items-center gap-2">
+          <span className="mr-1 text-[12px] font-extrabold tracking-[0.06em] text-[#5B5F66]">TAGS</span>
+          {TAGS.map((t) => {
+            const on = tags.includes(t.key);
+            const next = on ? tags.filter((k) => k !== t.key) : [...tags, t.key];
+            return (
+              <Link key={t.key} href={href({ tags: next.join(","), page: undefined })} aria-pressed={on}
+                className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold ${on ? "bg-[#111214] !text-white" : "border border-[#CFD1D6] bg-white !text-[#3A3D42] hover:border-[#111214]"}`}>
+                {t.label}
+              </Link>
+            );
+          })}
+          {tags.length > 0 && <Link href={href({ tags: "", page: undefined })} className="ml-1 text-[13px] font-semibold !text-[#C8173F] hover:underline">Clear Tags</Link>}
+        </div>
 
         <section className={`${ui.card} overflow-hidden`}>
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EEEFF1] px-6 py-5">
             <div>
               <h2 className="text-xl font-extrabold">{fullYear ? `All of ${year}` : month ? monthName(month.month_start) : "Tally Cards"}</h2>
-              {q && <p className="mt-0.5 text-[13px] text-[#5B5F66]">Matching “{q}”</p>}
+              {(q || tags.length > 0) && <p className="mt-0.5 text-[13px] text-[#5B5F66]">{[q ? `Matching “${q}”` : "", tags.length ? `Tagged ${TAGS.filter((t) => tags.includes(t.key)).map((t) => t.label).join(" + ")}` : ""].filter(Boolean).join(" · ")}</p>}
             </div>
             <div className="flex flex-wrap gap-2.5">
               {[["Cards", total.toLocaleString("en-US")], ["Points", totalPoints.toLocaleString("en-US")], ["New Logos", newLogos.toLocaleString("en-US")]].map(([label, n]) => (
@@ -160,7 +196,7 @@ export default async function CardsPage({ searchParams }: { searchParams: Promis
             </div>
           </div>
           {rows.length === 0 ? (
-            <p className="px-5 py-10 text-center text-sm text-[#5B5F66]">{q ? `No tally cards in ${viewName} match “${q}”.` : `No tally cards in ${viewName} yet.`}</p>
+            <p className="px-5 py-10 text-center text-sm text-[#5B5F66]">{q || tags.length ? `No tally cards in ${viewName} match.` : `No tally cards in ${viewName} yet.`}</p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full min-w-[980px] text-left text-sm">

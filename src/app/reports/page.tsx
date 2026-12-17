@@ -9,6 +9,8 @@ import { applyFilters, chosenColumns, display, isRight, pageOf, sortOf, type Par
 import { deleteReport } from "./actions";
 import { ReportFilters, type FilterLists } from "./filters";
 import { SaveReport } from "./save-report";
+import { ReportCharts } from "./charts";
+import { CHART_COLUMNS, insights, type ChartRow } from "@/lib/report-charts";
 
 export const instant = false;
 
@@ -35,6 +37,14 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
     supabase.from("industries").select("id, name").order("name"),
     supabase.from("saved_reports").select("id, name, query").order("name"),
   ]);
+  // The charts use every row the filters match, not just the page on screen. The database returns 1,000 at a time.
+  const chartRows: ChartRow[] = [];
+  for (let from = 0; from < 10000; from += 1000) {
+    const { data: chunk } = await applyFilters(supabase.from("report_rows").select(CHART_COLUMNS), sp, isAdmin).order("id").range(from, from + 999);
+    chartRows.push(...((chunk ?? []) as unknown as ChartRow[]));
+    if ((chunk ?? []).length < 1000) break;
+  }
+  const charts = insights(chartRows);
   const data = (rows.data ?? []) as ReportRow[];
   const total = rows.count ?? 0;
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
@@ -67,7 +77,12 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
   return (
     <AppShell profile={profile}>
       <main className="mx-auto flex max-w-[1296px] flex-col gap-6 px-4 py-8 sm:px-8">
-        <h1 className="text-[30px] font-extrabold tracking-tight">Reports</h1>
+        <div>
+          <h1 className="text-[30px] font-extrabold tracking-tight">Reports</h1>
+          <p className="mt-1 text-sm text-[#5B5F66]">The charts follow the filters in the report below.</p>
+        </div>
+
+        <ReportCharts data={charts} />
 
         <section className={`${ui.card} flex flex-col gap-[18px] p-6`}>
           <div className="flex flex-wrap items-center justify-between gap-3">

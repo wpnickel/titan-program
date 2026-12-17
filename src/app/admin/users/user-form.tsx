@@ -21,18 +21,20 @@ export type UserInitial = {
   scope?: "own" | "dealership" | "assigned" | "all";
   dealershipIds?: string[];
   rep_id?: string | null;
+  national_accounts?: boolean;
   active?: boolean;
   toggles?: Toggles;
   isSelf?: boolean;
 };
 
-export function UserForm({ dealerships, reps, initial }: { dealerships: DealershipOption[]; reps: RepOption[]; initial: UserInitial }) {
+export function UserForm({ dealerships, securitasIds, reps, initial }: { dealerships: DealershipOption[]; securitasIds: string[]; reps: RepOption[]; initial: UserInitial }) {
   const isNew = !initial.id;
   const [preset, setPreset] = useState<Preset>(initial.preset ?? "salesperson_enters");
   const [toggles, setToggles] = useState<Toggles>(initial.toggles ?? PRESET_DEFAULTS[initial.preset ?? "salesperson_enters"]);
   const [selected, setSelected] = useState<string[]>(initial.dealershipIds ?? []);
   const [allDealerships, setAllDealerships] = useState(initial.scope === "all" && initial.preset === "manager_owner");
   const [repId, setRepId] = useState(initial.rep_id ?? "");
+  const [nationalAccounts, setNationalAccounts] = useState(Boolean(initial.national_accounts));
 
   const mode = dealershipMode(preset);
   const locked = lockedOff(preset);
@@ -111,6 +113,12 @@ export function UserForm({ dealerships, reps, initial }: { dealerships: Dealersh
             The rep is the record that holds their tally cards and leaderboard numbers. A new one is created for you. Choose an existing rep only if this person already has one, for example from imported history.
           </span>
         </Field>
+      )}
+
+      {needsRep(preset) && selected.length === 1 && securitasIds.includes(selected[0]!) && (
+        <Switch name="national_accounts" label="National Accounts Salesperson"
+          note="Competes only against other National Accounts salespeople, not in the main program. The winner of that competition takes the 10th spot on the Cronus Trip."
+          checked={nationalAccounts} onChange={setNationalAccounts} />
       )}
 
       <div>

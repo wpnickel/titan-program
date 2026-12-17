@@ -15,11 +15,12 @@ export type MonthInfo = { month_start: string; status: string };
 const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** Everything on the Leaderboards page below the menu. Takes plain data, so it can be shown with sample data too. */
-export function LeaderboardView({ tab, tabs, year, months, month, rows, cronus, mine, securitas, hasSecuritasAccess, preview, href }: {
+export function LeaderboardView({ tab, tabs, year, months, month, rows, cronus, mine, securitas, national, hasSecuritasAccess, preview, href }: {
   tab: Tab; tabs: Tab[]; year: number; months: MonthInfo[]; month: MonthInfo | undefined; rows: BoardRow[]; cronus: CronusRow[];
-  mine: string | null; securitas: boolean; hasSecuritasAccess: boolean; preview: boolean;
+  mine: string | null; securitas: boolean; national: boolean; hasSecuritasAccess: boolean; preview: boolean;
   href: (board: string, month?: string, scope?: string) => string;
 }) {
+  const scopeKey = national ? "national" : securitas ? "securitas" : "";
   const cat = CATEGORIES.find((c) => c.key === tab.key);
   const title = tab.key === "supreme" ? "Supreme Titan" : tab.key === "cronus" ? "Cronus Trip" : tab.key === "overall" ? "Overall" : cat!.title;
   const sub = !month ? "" : tab.group === "ytd"
@@ -34,8 +35,8 @@ export function LeaderboardView({ tab, tabs, year, months, month, rows, cronus, 
   return (
     <>
       <div className="flex flex-wrap items-baseline gap-3.5">
-        <h1 className="text-[30px] font-extrabold tracking-tight">{securitas ? "Securitas Leaderboards" : "Leaderboards"}</h1>
-        {securitas && <Pill tone="dark">Securitas Only</Pill>}
+        <h1 className="text-[30px] font-extrabold tracking-tight">{national ? "National Accounts Leaderboards" : securitas ? "Securitas Leaderboards" : "Leaderboards"}</h1>
+        {securitas && <Pill tone="dark">{national ? "National Accounts Only" : "Securitas Only"}</Pill>}
         {preview && <Pill tone="amber">Preview: this month is not finalized</Pill>}
         <div className="flex-1" />
         <Link href="/" className="text-sm font-semibold !text-[#C8173F] hover:underline">← Home</Link>
@@ -44,10 +45,10 @@ export function LeaderboardView({ tab, tabs, year, months, month, rows, cronus, 
       <section className={`${ui.card} flex flex-col gap-5 p-5 sm:p-6`}>
         {hasSecuritasAccess && (
           <div role="group" aria-label="Leaderboard Group" className="flex w-fit gap-1 rounded-xl bg-[#F0F0F2] p-1">
-            {[{ key: "", label: "All Participants" }, { key: "securitas", label: "Securitas" }].map((g) => (
+            {[{ key: "", label: "All Participants" }, { key: "securitas", label: "Securitas" }, { key: "national", label: "National Accounts" }].map((g) => (
               <Link key={g.key} href={href(tab.key === "cronus" && g.key ? "rmr" : tab.key, month?.month_start, g.key)}
-                aria-current={(securitas ? "securitas" : "") === g.key ? "page" : undefined}
-                className={`rounded-[9px] px-4 py-1.5 text-sm font-bold ${(securitas ? "securitas" : "") === g.key ? "bg-[#111214] !text-white" : "!text-[#3A3D42] hover:bg-white/70"}`}>
+                aria-current={scopeKey === g.key ? "page" : undefined}
+                className={`rounded-[9px] px-4 py-1.5 text-sm font-bold ${scopeKey === g.key ? "bg-[#111214] !text-white" : "!text-[#3A3D42] hover:bg-white/70"}`}>
                 {g.label}
               </Link>
             ))}
@@ -128,8 +129,10 @@ export function LeaderboardView({ tab, tabs, year, months, month, rows, cronus, 
             )}
           </div>
           <p className="border-t border-[#EEEFF1] bg-[#FAFAFB] px-6 py-3.5 text-xs leading-relaxed text-[#5B5F66]">
-            {tab.key === "cronus"
-              ? "Ten spots from the year-to-date rankings: the Supreme Titan leader, the top 2 in each category, then the best Securitas rep. Anyone already picked is skipped."
+            {national
+              ? "National Accounts salespeople compete only against each other, not in the main program. The winner of this competition (the year-to-date overall leader) takes the 10th spot on the Cronus Trip. A rep with nothing in a category has no rank there, and only reps ranked in all four categories are ranked overall."
+              : tab.key === "cronus"
+              ? "Ten spots from the year-to-date rankings: the Supreme Titan leader, the top 2 in each category, then the winner of the National Accounts competition. Anyone already picked is skipped."
               : "A rep with nothing in a category has no rank there. Ties are broken in the program's tie-breaker order, and reps still tied share the rank. Only reps ranked in all four categories are ranked overall."}
           </p>
         </section>

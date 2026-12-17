@@ -21,7 +21,9 @@ export default async function LeaderboardsPage({ searchParams }: { searchParams:
   const months = visible.filter((m) => Number(m.month_start.slice(0, 4)) === year);
   const month = months.find((m) => m.month_start === sp.month) ?? months.find((m) => m.status === "finalized") ?? months[0];
   const { data: secAccess } = await supabase.rpc("securitas_access");
-  const securitas = sp.scope === "securitas" && secAccess === true;
+  const national = sp.scope === "national" && secAccess === true;
+  const securitas = (sp.scope === "securitas" && secAccess === true) || national;
+  const scopeKey = national ? "national" : securitas ? "securitas" : "";
   const tabs = securitas ? TABS.filter((t) => t.key !== "cronus") : TABS;
   const tab = tabs.find((t) => t.key === sp.board) ?? tabs[0]!;
   const preview = Boolean(month && month.status !== "finalized");
@@ -32,17 +34,17 @@ export default async function LeaderboardsPage({ searchParams }: { searchParams:
       const { data } = await supabase.rpc("cronus_trip", { p_month: month.month_start });
       cronus = (data ?? []) as CronusRow[];
     } else {
-      const { data } = await supabase.rpc(securitas ? "securitas_board" : "board", { p_kind: tab.group === "ytd" ? "ytd" : "month", p_month: month.month_start });
+      const { data } = await supabase.rpc(national ? "national_board" : securitas ? "securitas_board" : "board", { p_kind: tab.group === "ytd" ? "ytd" : "month", p_month: month.month_start });
       rows = (data ?? []) as BoardRow[];
     }
   }
-  const href = (board: string, m = month?.month_start, scope = securitas ? "securitas" : "") => `/leaderboards?board=${board}${m ? `&month=${m}` : ""}${scope ? `&scope=${scope}` : ""}`;
+  const href = (board: string, m = month?.month_start, scope = scopeKey) => `/leaderboards?board=${board}${m ? `&month=${m}` : ""}${scope ? `&scope=${scope}` : ""}`;
 
   return (
     <AppShell profile={profile}>
       <main className="mx-auto flex max-w-[1296px] flex-col gap-6 px-4 py-8 sm:px-8">
         <LeaderboardView tab={tab} tabs={tabs} year={year} months={months} month={month} rows={rows} cronus={cronus} mine={profile.rep_id}
-          securitas={securitas} hasSecuritasAccess={secAccess === true} preview={preview} href={href} />
+          securitas={securitas} national={national} hasSecuritasAccess={secAccess === true} preview={preview} href={href} />
       </main>
     </AppShell>
   );

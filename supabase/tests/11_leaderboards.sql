@@ -106,6 +106,22 @@ select t.eq('a salesperson sees every dealership on a finalized board', $q$selec
 select t.eq('a salesperson sees nothing for a month still open', $q$select count(*) from public.board('month', '2026-11-01')$q$, 0);
 select t.eq('and no Cronus Trip for a month that is not finalized', $q$select count(*) from public.cronus_trip('2026-11-01')$q$, 0);
 select t.eq('the latest finalized month is October', $q$select (public.latest_finalized_month() = '2026-10-01')::int$q$, 1);
+-- Every kind of user sees the names from every dealership on the leaderboards, not just their own.
+select t.as_owner();
+insert into auth.users (id, email) values ('f0000000-0000-0000-0000-0000000000a3', 'u3@test'), ('f0000000-0000-0000-0000-0000000000a4', 'u4@test'), ('f0000000-0000-0000-0000-0000000000a5', 'u5@test');
+insert into public.profiles (id, email, first_name, last_name, preset, scope, dealership_id, rep_id, participates_in_rankings, can_enter_own, can_enter_for_dealership, can_report) values
+  ('f0000000-0000-0000-0000-0000000000a3', 'u3@test', 'Tia', 'Admin', 'team_admin', 'dealership', 'a0000000-0000-0000-0000-00000000000a', null, false, false, true, false),
+  ('f0000000-0000-0000-0000-0000000000a4', 'u4@test', 'Mo', 'Owner', 'manager_owner', 'dealership', 'a0000000-0000-0000-0000-00000000000a', null, false, false, false, true),
+  ('f0000000-0000-0000-0000-0000000000a5', 'u5@test', 'Sal', 'Enters', 'salesperson_enters', 'own', 'a0000000-0000-0000-0000-00000000000a', (select id from r where name = 'Eve'), true, true, false, false);
+select t.as_user('f0000000-0000-0000-0000-0000000000a3');
+select t.eq('a team admin sees every dealership on the month board', $q$select count(distinct dealership) from public.board('month', '2026-10-01')$q$, 3);
+select t.eq('and on the year-to-date board', $q$select count(distinct dealership) from public.board('ytd', '2026-10-01')$q$, 3);
+select t.as_user('f0000000-0000-0000-0000-0000000000a4');
+select t.eq('a manager sees every dealership on the month board', $q$select count(distinct dealership) from public.board('month', '2026-10-01')$q$, 3);
+select t.eq('and in the Cronus Trip', $q$select count(distinct dealership) from public.cronus_trip('2026-10-01')$q$, 3);
+select t.as_user('f0000000-0000-0000-0000-0000000000a5');
+select t.eq('a salesperson who enters cards sees every dealership too', $q$select count(distinct dealership) from public.board('month', '2026-10-01')$q$, 3);
+select t.as_user('f0000000-0000-0000-0000-000000000002');
 select t.as_owner();
 select t.as_user('f0000000-0000-0000-0000-000000000001');
 select t.eq('the super admin can preview a month that is still open', $q$select (count(*) > 0)::int from public.board('month', '2026-11-01')$q$, 1);

@@ -44,7 +44,7 @@ export function LeaderboardView({ tab, tabs, year, months, month, rows, cronus, 
       <section className={`${ui.card} flex flex-col gap-5 p-5 sm:p-6`}>
         {hasSecuritasAccess && (
           <div role="group" aria-label="Leaderboard Group" className="flex w-fit gap-1 rounded-xl bg-[#F0F0F2] p-1">
-            {[{ key: "", label: "Company" }, { key: "securitas", label: "Securitas" }].map((g) => (
+            {[{ key: "", label: "All Participants" }, { key: "securitas", label: "Securitas" }].map((g) => (
               <Link key={g.key} href={href(tab.key === "cronus" && g.key ? "rmr" : tab.key, month?.month_start, g.key)}
                 aria-current={(securitas ? "securitas" : "") === g.key ? "page" : undefined}
                 className={`rounded-[9px] px-4 py-1.5 text-sm font-bold ${(securitas ? "securitas" : "") === g.key ? "bg-[#111214] !text-white" : "!text-[#3A3D42] hover:bg-white/70"}`}>

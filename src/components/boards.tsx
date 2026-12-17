@@ -39,7 +39,7 @@ export function CategoryCard({ cat, rows, month, mine, scope }: { cat: Category;
           <div className="text-xs font-bold tracking-[0.08em] text-[#C8173F]">{cat.tag}</div>
           <h2 className="mt-0.5 text-xl font-extrabold">{cat.title}</h2>
         </div>
-        <Link href={`/leaderboards?board=${cat.key}&month=${month}${scope ? `&scope=${scope}` : ""}`} className="whitespace-nowrap text-[13px] font-semibold !text-[#C8173F] hover:underline">Full results →</Link>
+        <Link href={`/leaderboards?board=${cat.key}&month=${month}${scope ? `&scope=${scope}` : ""}`} className="whitespace-nowrap text-[13px] font-semibold !text-[#C8173F] hover:underline">Full Results →</Link>
       </div>
       {top.length === 0 ? (
         <p className="border-t border-[#EEEFF1] pt-3 text-sm text-[#5B5F66]">No one is ranked here yet.</p>
@@ -72,7 +72,7 @@ export function NameList({ title, sub, href, items, mine, empty, medals = true }
           <h2 className="text-xl font-extrabold">{title}</h2>
           <div className="mt-0.5 text-[13px] text-[#5B5F66]">{sub}</div>
         </div>
-        <Link href={href} className="whitespace-nowrap text-[13px] font-semibold !text-[#C8173F] hover:underline">Full results →</Link>
+        <Link href={href} className="whitespace-nowrap text-[13px] font-semibold !text-[#C8173F] hover:underline">Full Results →</Link>
       </div>
       {items.length === 0 ? (
         <p className="border-t border-[#EEEFF1] pt-3 text-sm text-[#5B5F66]">{empty}</p>

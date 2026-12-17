@@ -19,7 +19,7 @@ export function LoginForm() {
       </label>
       {state.error && <p role="alert" className="text-sm font-semibold text-[#C8173F]">{state.error}</p>}
       <button disabled={pending} className="rounded-xl bg-[#C8173F] px-4 py-3 text-base font-bold text-white disabled:opacity-60">
-        {pending ? "Signing in…" : "Continue"}
+        {pending ? "Signing In…" : "Continue"}
       </button>
     </form>
   );

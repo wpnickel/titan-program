@@ -12,8 +12,8 @@ export type CronusRow = { slot: number; reason: string; rep_id: string; first_na
 export const CATEGORIES = [
   { key: "rmr", tag: "ATLAS", title: "RMR", rank: (r: BoardRow) => r.rmr_rank, value: (r: BoardRow) => r.rmr, fmt: (n: number) => wholeDollars(n) },
   { key: "install", tag: "LETO", title: "Install", rank: (r: BoardRow) => r.install_rank, value: (r: BoardRow) => r.install, fmt: (n: number) => wholeDollars(n) },
-  { key: "new_logos", tag: "ZEUS", title: "New logos", rank: (r: BoardRow) => r.new_logo_rank, value: (r: BoardRow) => r.new_logos, fmt: (n: number) => String(n) },
-  { key: "points", tag: "THEMUS", title: "Sonitrol points", rank: (r: BoardRow) => r.points_rank, value: (r: BoardRow) => r.points, fmt: (n: number) => String(n) },
+  { key: "new_logos", tag: "ZEUS", title: "New Logos", rank: (r: BoardRow) => r.new_logo_rank, value: (r: BoardRow) => r.new_logos, fmt: (n: number) => String(n) },
+  { key: "points", tag: "THEMUS", title: "Sonitrol Points", rank: (r: BoardRow) => r.points_rank, value: (r: BoardRow) => r.points, fmt: (n: number) => String(n) },
 ] as const;
 export type Category = (typeof CATEGORIES)[number];
 

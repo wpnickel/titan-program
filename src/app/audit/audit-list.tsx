@@ -30,7 +30,7 @@ export function AuditList({ monthName }: { monthName: string }) {
       <div className="flex flex-col gap-2.5 border-b border-[#E6E7EA] p-3.5">
         <div className="flex gap-2">
           <label className="min-w-0 flex-1">
-            <span className="sr-only">Search cards</span>
+            <span className="sr-only">Search Cards</span>
             <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search cards"
               className="h-[38px] w-full rounded-[10px] border border-[#CFD1D6] bg-white px-3 text-[13px] font-medium outline-none placeholder:text-[#8E929A] focus:border-[#C8173F] focus:ring-4 focus:ring-[#C8173F]/10" />
           </label>

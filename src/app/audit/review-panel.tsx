@@ -139,14 +139,14 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
   }, [router, openEdit, openPdf, hasFiles]);
 
   return (
-    <section aria-label="Audit decision" className="flex min-h-0 min-w-0 flex-col rounded-[18px] border border-[#E6E7EA] bg-white lg:w-[360px] lg:flex-none 2xl:w-[420px]">
+    <section aria-label="Audit Decision" className="flex min-h-0 min-w-0 flex-col rounded-[18px] border border-[#E6E7EA] bg-white lg:w-[360px] lg:flex-none 2xl:w-[420px]">
       {/* Action bar: always in view */}
       <div className="flex flex-col gap-2.5 border-b border-[#E6E7EA] px-4 py-3">
         <div className="flex items-center justify-between gap-2">
           <span className="flex items-center gap-2">
             <span className={`inline-flex h-[26px] items-center rounded-full px-2.5 text-xs font-bold ${STATUS_CLASS[status]}`}>{STATUS_LABEL[status]}</span>
             {reviewed && !locked && (
-              <button type="button" onClick={onUnapprove} disabled={pending} className="cursor-pointer text-[12.5px] font-bold text-[#C8173F] hover:underline disabled:opacity-60">Remove approval</button>
+              <button type="button" onClick={onUnapprove} disabled={pending} className="cursor-pointer text-[12.5px] font-bold text-[#C8173F] hover:underline disabled:opacity-60">Remove Approval</button>
             )}
           </span>
           <span className="text-[12.5px] font-semibold text-[#3A3D42]">{remaining === 0 ? (narrowed ? "None left in this view" : "All cards decided") : `${remaining} left to audit${narrowed ? " in this view" : ""}`}</span>
@@ -161,7 +161,7 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
             )}
             {skipHref ? (
               <Link href={skipHref} className="inline-flex h-[44px] min-w-0 flex-1 items-center justify-center rounded-[10px] bg-[#111214] px-4 text-[15px] font-extrabold !text-white hover:bg-[#2A2C31]">
-                Next card <span className="ml-2 rounded-md bg-white/25 px-[7px] py-0.5 text-xs font-bold">J</span>
+                Next Card <span className="ml-2 rounded-md bg-white/25 px-[7px] py-0.5 text-xs font-bold">J</span>
               </Link>
             ) : <span className="flex h-[44px] flex-1 items-center text-sm text-[#5B5F66]">That is the last card in this list.</span>}
           </div>
@@ -175,7 +175,7 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
             {reviewed ? (
               // A decided card with unsaved changes: save them and stay here.
               <button type="button" onClick={onSave} className="h-[44px] min-w-0 flex-1 cursor-pointer rounded-[10px] bg-[#C8173F] px-4 text-[15px] font-extrabold text-white hover:bg-[#9E1031] disabled:opacity-60">
-                {pending ? "Working…" : "Save changes"}
+                {pending ? "Working…" : "Save Changes"}
               </button>
             ) : (
               <button type="button" onClick={onApprove} className="h-[44px] min-w-0 flex-1 cursor-pointer rounded-[10px] bg-[#C8173F] px-4 text-[15px] font-extrabold text-white hover:bg-[#9E1031] disabled:opacity-60">
@@ -202,7 +202,7 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
               </span>
               <button type="button" onClick={() => onNotes(!reviewed)} disabled={reviewed ? !notesChanged : !notesChanged && status === "on_hold"}
                 className="h-9 cursor-pointer rounded-[10px] border border-[#111214] bg-white px-3.5 text-[13px] font-bold hover:bg-[#F5F5F6] disabled:cursor-default disabled:opacity-50">
-                {reviewed ? "Save note" : status === "on_hold" ? (!notes.trim() ? "Release hold" : "Update note") : "Put on hold"}
+                {reviewed ? "Save Note" : status === "on_hold" ? (!notes.trim() ? "Release Hold" : "Update Note") : "Put on Hold"}
               </button>
             </span>
           </label>
@@ -216,7 +216,7 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
               <div className="flex flex-col gap-3.5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="text-[15px] font-extrabold">Counts as a new logo?</div>
-                  <div role="group" aria-label="New logo decision" className="flex gap-1.5 rounded-xl bg-[#F0F0F2] p-1">
+                  <div role="group" aria-label="New Logo Decision" className="flex gap-1.5 rounded-xl bg-[#F0F0F2] p-1">
                     {([["false", "Not a new logo"], ["true", "New logo"]] as const).map(([v, label]) => (
                       <button key={v} type="button" aria-pressed={decision === v} onClick={() => setDecision(v)}
                         className={`h-[36px] cursor-pointer rounded-[9px] px-[18px] text-sm font-semibold transition ${decision === v ? "bg-[#111214] text-white" : "text-[#3A3D42] hover:bg-white/70"}`}>{label}</button>
@@ -225,13 +225,13 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <label className="min-w-[180px] flex-1">
-                    <span className={ui.label}>Customer type</span>
+                    <span className={ui.label}>Customer Type</span>
                     <select value={type} onChange={(e) => setType(e.target.value as CustomerType)} className={ui.input}>
                       {CUSTOMER_TYPES.map((t) => <option key={t.value} value={t.value}>{t.label}</option>)}
                     </select>
                   </label>
                   <label className="min-w-[140px] flex-1">
-                    <span className={ui.label}>Points on this card</span>
+                    <span className={ui.label}>Points on This Card</span>
                     <input value={points} onChange={(e) => setPoints(e.target.value)} inputMode="numeric" className={ui.input} />
                   </label>
                 </div>
@@ -240,15 +240,15 @@ export function ReviewPanel({ cardId, locked, status, savedNotes, needsDecision,
                   <input value={reason} onChange={(e) => setReason(e.target.value)} maxLength={500} className={ui.input} />
                 </label>
                 <div className="flex flex-wrap gap-2.5">
-                  <button type="button" onClick={onSave} className="h-10 cursor-pointer rounded-[10px] border border-[#111214] bg-white px-4 text-sm font-bold hover:bg-[#F5F5F6]">Save adjustment</button>
+                  <button type="button" onClick={onSave} className="h-10 cursor-pointer rounded-[10px] border border-[#111214] bg-white px-4 text-sm font-bold hover:bg-[#F5F5F6]">Save Adjustment</button>
                   {current.overridden && (
-                    <button type="button" onClick={onAuto} className="h-10 cursor-pointer rounded-[10px] border border-[#CFD1D6] bg-white px-4 text-sm font-bold text-[#3A3D42] hover:bg-[#F5F5F6]">Use calculated values</button>
+                    <button type="button" onClick={onAuto} className="h-10 cursor-pointer rounded-[10px] border border-[#CFD1D6] bg-white px-4 text-sm font-bold text-[#3A3D42] hover:bg-[#F5F5F6]">Use Calculated Values</button>
                   )}
-                  <button type="button" onClick={openEdit} className="h-10 cursor-pointer rounded-[10px] border border-[#CFD1D6] bg-white px-4 text-sm font-bold text-[#3A3D42] hover:bg-[#F5F5F6]">Edit full card</button>
+                  <button type="button" onClick={openEdit} className="h-10 cursor-pointer rounded-[10px] border border-[#CFD1D6] bg-white px-4 text-sm font-bold text-[#3A3D42] hover:bg-[#F5F5F6]">Edit Full Card</button>
                 </div>
               </div>
             </Section>
-            {rules && <Section title="Rule checks" hint={rulesHint} open={needsDecision}>{rules}</Section>}
+            {rules && <Section title="Rule Checks" hint={rulesHint} open={needsDecision}>{rules}</Section>}
             <Section title="Activity" hint={`${activityCount} ${activityCount === 1 ? "entry" : "entries"}`}>{activity}</Section>
           </div>
         </fieldset>

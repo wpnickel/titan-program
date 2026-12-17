@@ -51,18 +51,18 @@ export function UserForm({ dealerships, reps, initial }: { dealerships: Dealersh
     <ActionForm action={saveUser} className="flex flex-col gap-5">
       {initial.id && <input type="hidden" name="id" value={initial.id} />}
       <div className="grid gap-3 sm:grid-cols-2">
-        <Field label="First name"><input name="first_name" defaultValue={initial.first_name} required className={ui.input} /></Field>
-        <Field label="Last name"><input name="last_name" defaultValue={initial.last_name} required className={ui.input} /></Field>
+        <Field label="First Name"><input name="first_name" defaultValue={initial.first_name} required className={ui.input} /></Field>
+        <Field label="Last Name"><input name="last_name" defaultValue={initial.last_name} required className={ui.input} /></Field>
         <Field label="Email">
           {isNew
             ? <input name="email" type="email" required autoComplete="off" className={ui.input} />
             : <input value={initial.email} readOnly className={`${ui.input} bg-[#F5F5F6] text-[#5B5F66]`} />}
         </Field>
-        <Field label="Title (optional)"><input name="title" defaultValue={initial.title ?? ""} placeholder="e.g. General Manager" className={ui.input} /></Field>
+        <Field label="Title (Optional)"><input name="title" defaultValue={initial.title ?? ""} placeholder="e.g. General Manager" className={ui.input} /></Field>
       </div>
 
       <div>
-        <Field label="Role preset">
+        <Field label="Role Preset">
           <select name="preset" value={preset} disabled={initial.isSelf} onChange={(e) => choosePreset(e.target.value as Preset)} className={ui.input}>
             {PRESETS.map((p) => <option key={p} value={p}>{PRESET_LABELS[p]}</option>)}
           </select>
@@ -74,7 +74,7 @@ export function UserForm({ dealerships, reps, initial }: { dealerships: Dealersh
       {mode === "one" && (
         <Field label="Dealership">
           <select name="dealership_ids" value={selected[0] ?? ""} onChange={(e) => { setSelected(e.target.value ? [e.target.value] : []); setRepId(""); }} required className={ui.input}>
-            <option value="" disabled>Choose a dealership</option>
+            <option value="" disabled>Choose a Dealership</option>
             {dealerships.map((d) => <option key={d.id} value={d.id}>{d.name}</option>)}
           </select>
         </Field>
@@ -83,7 +83,7 @@ export function UserForm({ dealerships, reps, initial }: { dealerships: Dealersh
       {mode === "many" && (
         <div>
           <span className={ui.label}>Dealerships</span>
-          <Switch name="all_dealerships" label="All dealerships" note="Company-wide access." checked={allDealerships} onChange={setAllDealerships} />
+          <Switch name="all_dealerships" label="All Dealerships" note="Company-wide access." checked={allDealerships} onChange={setAllDealerships} />
           {!allDealerships && (
             <div className="mt-2 flex flex-wrap gap-2">
               {dealerships.map((d) => {
@@ -102,7 +102,7 @@ export function UserForm({ dealerships, reps, initial }: { dealerships: Dealersh
       )}
 
       {needsRep(preset) && (
-        <Field label="Rep record">
+        <Field label="Rep Record">
           <select name="rep_id" value={repId} onChange={(e) => setRepId(e.target.value)} className={ui.input}>
             <option value="">{initial.id ? "Create a new rep for this person" : "Create a new rep from this name (recommended)"}</option>
             {repChoices.map((r) => <option key={r.id} value={r.id}>Use existing: {r.name}</option>)}
@@ -125,15 +125,15 @@ export function UserForm({ dealerships, reps, initial }: { dealerships: Dealersh
       </div>
 
       {isNew && (
-        <Switch name="send_invite" label="Send the invite email now" note="Turn off to add them without emailing. You can send the invite later from their row." defaultChecked />
+        <Switch name="send_invite" label="Send the Invite Email Now" note="Turn off to add them without emailing. You can send the invite later from their row." defaultChecked />
       )}
 
       {!isNew && (
-        <Switch name="active" label="Account enabled" note={initial.isSelf ? "You cannot disable your own login." : "Turn off to stop them signing in. Their history is kept."} defaultChecked={initial.active} disabled={initial.isSelf} />
+        <Switch name="active" label="Account Enabled" note={initial.isSelf ? "You cannot disable your own login." : "Turn off to stop them signing in. Their history is kept."} defaultChecked={initial.active} disabled={initial.isSelf} />
       )}
       {initial.isSelf && <input type="hidden" name="active" value="on" />}
 
-      <div><button className={isNew ? ui.primary : ui.dark}>{isNew ? "Add person" : "Save changes"}</button></div>
+      <div><button className={isNew ? ui.primary : ui.dark}>{isNew ? "Add Person" : "Save Changes"}</button></div>
     </ActionForm>
   );
 }
@@ -142,7 +142,7 @@ export function ResendInviteForm({ id, invited }: { id: string; invited: boolean
   return (
     <ActionForm action={resendInvite} className="flex flex-wrap items-center gap-3">
       <input type="hidden" name="id" value={id} />
-      <button className={ui.secondary}>{invited ? "Send invite again" : "Send invite"}</button>
+      <button className={ui.secondary}>{invited ? "Send Invite Again" : "Send Invite"}</button>
       <span className="text-xs text-[#5B5F66]">{invited ? "Also works as a password reset." : "Emails them a link to set a password."}</span>
     </ActionForm>
   );

@@ -72,7 +72,7 @@ export default async function ReportsPage({ searchParams }: { searchParams: Prom
         <section className={`${ui.card} flex flex-col gap-[18px] p-6`}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[13px] font-bold text-[#5B5F66]">Saved reports</span>
+              <span className="text-[13px] font-bold text-[#5B5F66]">Saved Reports</span>
               {(saved.data ?? []).length === 0 && <span className="text-[13px] text-[#8E929A]">None yet. Choose filters and columns, then Save report.</span>}
               {((saved.data ?? []) as { id: string; name: string; query: string }[]).map((s) => (
                 <span key={s.id} className="inline-flex h-9 items-center overflow-hidden rounded-full border border-[#CFD1D6] bg-white text-[13px] font-semibold">

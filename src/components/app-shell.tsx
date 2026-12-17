@@ -9,8 +9,8 @@ export const ROLE_LABELS = {
   salesperson_enters: "Salesperson (enters own cards)",
   team_admin: "Team Admin (entry-only)",
   manager_owner: "Manager / Owner",
-  super_admin: "Super admin",
-  warranty_council: "Warranty council",
+  super_admin: "Super Admin",
+  warranty_council: "Warranty Council",
 } as const;
 
 /** The signed-in frame: slim left menu (collapsible) beside the page. Every signed-in page sits inside it. */
@@ -21,7 +21,7 @@ export async function AppShell({ profile, children }: { profile: Profile; childr
   const council = profile.preset === "warranty_council";
   const items: NavItem[] = council ? [{ label: "Warranties", href: "/warranties", icon: "warranty" }] : [
     { label: "Home", href: "/", icon: "home" },
-    { label: "Tally cards", href: "/cards", icon: "cards" },
+    { label: "Tally Cards", href: "/cards", icon: "cards" },
     ...(isAdmin || profile.can_report ? [{ label: "Reports", href: "/reports", icon: "reports" as const }] : []),
     ...(isAdmin ? [{ label: "Audit", href: "/audit", icon: "audit" as const, badge: unread }, { label: "Warranties", href: "/warranties", icon: "warranty" as const }, { label: "Admin", href: "/admin/users", icon: "admin" as const }] : []),
   ];

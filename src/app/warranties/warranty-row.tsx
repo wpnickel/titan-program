@@ -39,21 +39,21 @@ export function WarrantyRow({ item }: { item: WarrantyItem }) {
         </div>
         <div className="flex items-center gap-2">
           <Pill tone="dark">{dollars(item.warranty_level)} warranty</Pill>
-          {approved ? <Pill tone="green">Approved</Pill> : <Pill tone="amber">Not approved</Pill>}
+          {approved ? <Pill tone="green">Approved</Pill> : <Pill tone="amber">Not Approved</Pill>}
         </div>
       </div>
       <div className="text-sm"><span className="font-semibold text-[#3A3D42]">Installed at: </span>{item.warranty_address}</div>
       <div className="flex flex-wrap items-end gap-3">
         <label className="min-w-[220px] flex-1">
-          <span className={ui.label}>Note (optional)</span>
+          <span className={ui.label}>Note (Optional)</span>
           <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={1000} placeholder="Anything the council wants to record" className={ui.input} />
         </label>
         {approved ? (
-          <button type="button" disabled={pending} onClick={() => run(false)} className={ui.secondary}>Remove approval</button>
+          <button type="button" disabled={pending} onClick={() => run(false)} className={ui.secondary}>Remove Approval</button>
         ) : (
           <button type="button" disabled={pending} onClick={() => run(true)} className={ui.primary}>Approve</button>
         )}
-        {changed && <button type="button" disabled={pending} onClick={() => run(approved)} className={ui.secondary}>Save note</button>}
+        {changed && <button type="button" disabled={pending} onClick={() => run(approved)} className={ui.secondary}>Save Note</button>}
       </div>
       {approved && item.approved_by_name && <div className="text-xs text-[#5B5F66]">Approved by {item.approved_by_name} on {shortDate(item.approved_at!)}</div>}
       {error && <p role="alert" className="text-sm font-semibold text-[#C8173F]">{error}</p>}

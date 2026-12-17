@@ -2,8 +2,8 @@
 
 export type CustomerType = "existing" | "new_logo" | "residential";
 export const CUSTOMER_TYPES: { value: CustomerType; label: string }[] = [
-  { value: "existing", label: "Existing customer" },
-  { value: "new_logo", label: "New logo" },
+  { value: "existing", label: "Existing Customer" },
+  { value: "new_logo", label: "New Logo" },
   { value: "residential", label: "Residential" },
 ];
 export const TYPE_LABELS: Record<CustomerType, string> = { existing: "Existing", new_logo: "New logo", residential: "Residential" };

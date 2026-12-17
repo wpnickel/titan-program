@@ -9,11 +9,11 @@ export type QueueRow = {
 };
 
 export const REASONS: Record<string, { filter: string; tag: string }> = {
-  new_logo: { filter: "New logos", tag: "New logo" },
-  name_match: { filter: "Name matches", tag: "Name match" },
-  failed_checks: { filter: "Failed checks", tag: "Failed checks" },
-  late_entry: { filter: "Late entries", tag: "Late entry" },
-  under_12: { filter: "Under 12 months", tag: "Under 12 months" },
+  new_logo: { filter: "New Logos", tag: "New Logo" },
+  name_match: { filter: "Name Matches", tag: "Name Match" },
+  failed_checks: { filter: "Failed Checks", tag: "Failed Checks" },
+  late_entry: { filter: "Late Entries", tag: "Late Entry" },
+  under_12: { filter: "Under 12 Months", tag: "Under 12 Months" },
   high_rmr: { filter: "High RMR", tag: "High RMR" },
   residential: { filter: "Residential", tag: "Residential" },
   missing_pdf: { filter: "Missing PDFs", tag: "Missing PDF" },
@@ -24,8 +24,8 @@ export const STATUS_LABEL: Record<AuditStatus, string> = {
 };
 
 export const SORTS = [
-  { value: "queue", label: "To do first" },
-  { value: "date", label: "Sale date" },
+  { value: "queue", label: "To Do First" },
+  { value: "date", label: "Sale Date" },
   { value: "dealership", label: "Dealership" },
   { value: "rep", label: "Salesperson" },
   { value: "business", label: "Business" },
@@ -35,7 +35,7 @@ export type SortKey = (typeof SORTS)[number]["value"];
 /** The built-in filters. Anything else is one of the REASONS. */
 export const BASE_FILTERS = [
   { value: "all", label: "All" },
-  { value: "todo", label: "To do" },
+  { value: "todo", label: "To Do" },
   { value: "waiting", label: "Waiting" },
   { value: "done", label: "Done" },
   { value: "untagged", label: "No tags" },

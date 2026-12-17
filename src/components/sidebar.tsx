@@ -68,7 +68,7 @@ function UserBlock({ user, collapsed, signOut }: { user: Props["user"]; collapse
         )}
       </div>
       <form action={signOut} className={collapsed ? "" : "w-full"}>
-        <button title="Sign out" aria-label="Sign out" className={`cursor-pointer rounded-xl border border-[#CFD1D6] text-sm font-semibold hover:bg-[#F5F5F6] ${collapsed ? "flex size-10 items-center justify-center" : "h-10 w-full"}`}>
+        <button title="Sign Out" aria-label="Sign Out" className={`cursor-pointer rounded-xl border border-[#CFD1D6] text-sm font-semibold hover:bg-[#F5F5F6] ${collapsed ? "flex size-10 items-center justify-center" : "h-10 w-full"}`}>
           {collapsed
             ? <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden><path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9" /></svg>
             : "Sign out"}
@@ -116,18 +116,18 @@ export function Sidebar({ items, user, collapsedInitially, signOut }: Props) {
 
       {/* Phone and tablet: top bar with a menu button that opens the same menu as a drawer. */}
       <header className="sticky top-0 z-30 flex items-center gap-3 border-b border-[#E6E7EA] bg-white px-4 py-2 lg:hidden">
-        <button type="button" onClick={() => setOpen(true)} aria-label="Open menu" aria-expanded={open} className="flex size-11 cursor-pointer items-center justify-center rounded-xl border border-[#CFD1D6]">
+        <button type="button" onClick={() => setOpen(true)} aria-label="Open Menu" aria-expanded={open} className="flex size-11 cursor-pointer items-center justify-center rounded-xl border border-[#CFD1D6]">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M4 7h16M4 12h16M4 17h16" /></svg>
         </button>
         <Link href="/" aria-label="Home"><Image src="/titan-logo.png" alt="SNDA Sales Titan Program" width={220} height={72} className="h-10 w-auto" /></Link>
       </header>
       {open && (
         <div className="fixed inset-0 z-40 lg:hidden">
-          <button type="button" aria-label="Close menu" onClick={() => setOpen(false)} className="absolute inset-0 cursor-default bg-[#111214]/50" />
+          <button type="button" aria-label="Close Menu" onClick={() => setOpen(false)} className="absolute inset-0 cursor-default bg-[#111214]/50" />
           <div role="dialog" aria-modal="true" aria-label="Menu" className="absolute inset-y-0 left-0 flex w-[280px] max-w-[85vw] flex-col gap-6 bg-white px-4 py-5 shadow-[0_18px_40px_rgba(17,18,20,0.16)]">
             <div className="flex items-center justify-between">
               <Image src="/titan-logo.png" alt="SNDA Sales Titan Program" width={220} height={72} className="h-11 w-auto" />
-              <button type="button" onClick={() => setOpen(false)} aria-label="Close menu" className="flex size-10 cursor-pointer items-center justify-center rounded-xl hover:bg-[#F0F0F2]">
+              <button type="button" onClick={() => setOpen(false)} aria-label="Close Menu" className="flex size-10 cursor-pointer items-center justify-center rounded-xl hover:bg-[#F0F0F2]">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><path d="M6 6l12 12M18 6L6 18" /></svg>
               </button>
             </div>

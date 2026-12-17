@@ -9,9 +9,9 @@ export type FilterLists = {
   months: Opt[]; dealerships: Opt[]; reps: Opt[]; products: Opt[]; sources: Opt[]; industries: Opt[]; isAdmin: boolean;
 };
 
-const TYPES: Opt[] = [{ value: "existing", label: "Existing" }, { value: "new_logo", label: "New logo" }, { value: "residential", label: "Residential" }];
+const TYPES: Opt[] = [{ value: "existing", label: "Existing" }, { value: "new_logo", label: "New Logo" }, { value: "residential", label: "Residential" }];
 const YES_NO: Opt[] = [{ value: "yes", label: "Yes" }, { value: "no", label: "No" }];
-const AUDIT: Opt[] = [{ value: "unreviewed", label: "Unreviewed" }, { value: "approved", label: "Approved" }, { value: "adjusted", label: "Adjusted" }, { value: "on_hold", label: "Waiting for information" }];
+const AUDIT: Opt[] = [{ value: "unreviewed", label: "Unreviewed" }, { value: "approved", label: "Approved" }, { value: "adjusted", label: "Adjusted" }, { value: "on_hold", label: "Waiting for Information" }];
 
 function Select({ name, label, options, value, any = "Any" }: { name: string; label: string; options: Opt[]; value: string; any?: string }) {
   return (
@@ -55,30 +55,30 @@ export function ReportFilters({ lists, p, selected, sort, dir }: { lists: Filter
       <input type="hidden" name="sort" value={sort} />
       <input type="hidden" name="dir" value={dir} />
       <div className="flex flex-wrap gap-3">
-        <Select name="from" label="From month" options={lists.months} value={p.from ?? ""} any="Earliest" />
-        <Select name="to" label="To month" options={lists.months} value={p.to ?? ""} any="Latest" />
+        <Select name="from" label="From Month" options={lists.months} value={p.from ?? ""} any="Earliest" />
+        <Select name="to" label="To Month" options={lists.months} value={p.to ?? ""} any="Latest" />
         {lists.dealerships.length > 1 && <Select name="dealership" label="Dealership" options={lists.dealerships} value={p.dealership ?? ""} any="All dealerships" />}
         {lists.reps.length > 1 && <Select name="rep" label="Rep" options={lists.reps} value={p.rep ?? ""} any="All reps" />}
-        <Select name="product" label="Product sold" options={lists.products} value={p.product ?? ""} />
-        <Select name="type" label="Customer type" options={TYPES} value={p.type ?? ""} />
-        <Select name="newlogo" label="New logo" options={YES_NO} value={p.newlogo ?? ""} />
-        <Select name="source" label="Lead source" options={lists.sources} value={p.source ?? ""} />
-        {lists.isAdmin && <Select name="audit" label="Audit status" options={AUDIT} value={p.audit ?? ""} />}
+        <Select name="product" label="Product Sold" options={lists.products} value={p.product ?? ""} />
+        <Select name="type" label="Customer Type" options={TYPES} value={p.type ?? ""} />
+        <Select name="newlogo" label="New Logo" options={YES_NO} value={p.newlogo ?? ""} />
+        <Select name="source" label="Lead Source" options={lists.sources} value={p.source ?? ""} />
+        {lists.isAdmin && <Select name="audit" label="Audit Status" options={AUDIT} value={p.audit ?? ""} />}
       </div>
 
       <details open={moreActive} className="group">
         <summary className="inline-flex cursor-pointer list-none items-center gap-1.5 text-[13px] font-bold text-[#3A3D42] [&::-webkit-details-marker]:hidden">
-          <span className="transition group-open:rotate-90">▸</span> More filters
+          <span className="transition group-open:rotate-90">▸</span> More Filters
         </summary>
         <div className="mt-3 flex flex-wrap gap-3">
           <Select name="industry" label="Industry" options={lists.industries} value={p.industry ?? ""} />
           <Select name="addendum" label="Addendum" options={YES_NO} value={p.addendum ?? ""} />
-          <Select name="late" label="Late entry" options={YES_NO} value={p.late ?? ""} />
-          <Range label="Term (months)" lo="term_min" hi="term_max" p={p} />
+          <Select name="late" label="Late Entry" options={YES_NO} value={p.late ?? ""} />
+          <Range label="Term (Months)" lo="term_min" hi="term_max" p={p} />
           <Range label="RMR ($)" lo="rmr_min" hi="rmr_max" p={p} />
           <Range label="Install ($)" lo="install_min" hi="install_max" p={p} />
           <label className="min-w-0 flex-[1_1_260px]">
-            <span className="mb-[5px] block text-xs font-semibold text-[#3A3D42]">Business or contract number</span>
+            <span className="mb-[5px] block text-xs font-semibold text-[#3A3D42]">Business or Contract Number</span>
             <input name="q" defaultValue={p.q ?? ""} placeholder="Search" className={`${ui.input} !h-[42px] ${p.q ? "!bg-[#FBE3E9]" : ""}`} />
           </label>
           <div className="flex items-end"><button className={`${ui.dark} !h-[42px]`}>Apply</button></div>
@@ -100,13 +100,13 @@ export function ReportFilters({ lists, p, selected, sort, dir }: { lists: Filter
               ))}
             </div>
             <div className="mt-3 flex flex-wrap gap-2 border-t border-[#EEEFF1] pt-3">
-              <button type="button" onClick={() => setColumns(columns.map((c) => c.key))} className="text-[13px] font-bold text-[#C8173F] hover:underline">All columns</button>
-              <button type="button" onClick={() => setColumns(DEFAULT_COLUMNS)} className="text-[13px] font-bold text-[#C8173F] hover:underline">Usual columns</button>
+              <button type="button" onClick={() => setColumns(columns.map((c) => c.key))} className="text-[13px] font-bold text-[#C8173F] hover:underline">All Columns</button>
+              <button type="button" onClick={() => setColumns(DEFAULT_COLUMNS)} className="text-[13px] font-bold text-[#C8173F] hover:underline">Usual Columns</button>
               <button className={`${ui.dark} !ml-auto !h-9 !px-4 !text-[13px]`}>Apply</button>
             </div>
           </div>
         </details>
-        <a href="/reports" className="text-[13px] font-semibold text-[#5B5F66] hover:underline">Clear filters</a>
+        <a href="/reports" className="text-[13px] font-semibold text-[#5B5F66] hover:underline">Clear Filters</a>
       </div>
     </form>
   );
